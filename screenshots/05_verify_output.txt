@@ -1,0 +1,59 @@
+
+CONNECTED_USER                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PDB_NAME                         CHECKED_AT                                                                                                                                                             
+-------------------------------- -------------------                                                                                                                                                    
+BRIAN_ADMIN                                                                                                                                                                                             
+WED_27267_BRIAN_BLOODTRACK_DB    2026-11-25 09:57:50                                                                                                                                                    
+                                                                                                                                                                                                        
+
+
+PDB_NAME                         OPEN_MODE  RES OPENED_AT                                                                                                                                               
+-------------------------------- ---------- --- -------------------                                                                                                                                     
+WED_27267_BRIAN_BLOODTRACK_DB    READ WRITE NO  2026-11-25 09:57:29                                                                                                                                     
+
+
+USERNAME                                                                                                                         DEFAULT_TABLESPACE             TEMPORARY_TABLESPACE                    
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ------------------------------          
+ACCOUNT_STATUS                                                                                                                                                                                          
+--------------------------------                                                                                                                                                                        
+BRIAN_ADMIN                                                                                                                      BLOODTRACK_DATA                BLOODTRACK_TEMP                         
+OPEN                                                                                                                                                                                                    
+                                                                                                                                                                                                        
+
+
+TABLESPACE_NAME    QUOTA                                                                                                                                                                                
+------------------ ----------------------------------------                                                                                                                                             
+BLOODTRACK_DATA    UNLIMITED                                                                                                                                                                            
+BLOODTRACK_IDX     UNLIMITED                                                                                                                                                                            
+
+
+TABLESPACE_NAME    FILE_NAME                                                                      SIZE_MB AUT    NEXT_MB     MAX_MB                                                                     
+------------------ --------------------------------------------------------------------------- ---------- --- ---------- ----------                                                                     
+BLOODTRACK_DATA    C:\APP\ORACLE\ORADATA\FREE\WED_27267_BRIAN_BLOODTRACK_DB\BLOODTRACK_DATA01.        100 YES         10       1024                                                                     
+                   DBF                                                                                                                                                                                  
+                                                                                                                                                                                                        
+BLOODTRACK_IDX     C:\APP\ORACLE\ORADATA\FREE\WED_27267_BRIAN_BLOODTRACK_DB\BLOODTRACK_IDX01.D         50 YES         10        500                                                                     
+                   BF                                                                                                                                                                                   
+                                                                                                                                                                                                        
+BLOODTRACK_TEMP    C:\APP\ORACLE\ORADATA\FREE\WED_27267_BRIAN_BLOODTRACK_DB\BLOODTRACK_TEMP01.         50 YES         10        500                                                                     
+                   DBF                                                                                                                                                                                  
+                                                                                                                                                                                                        
+
+
+TABLESPACE_NAME    CONTENTS              STATUS                                                                                                                                                         
+------------------ --------------------- ---------                                                                                                                                                      
+BLOODTRACK_DATA    PERMANENT             ONLINE                                                                                                                                                         
+BLOODTRACK_IDX     PERMANENT             ONLINE                                                                                                                                                         
+BLOODTRACK_TEMP    TEMPORARY             ONLINE                                                                                                                                                         
+
+
+CDB_NAME  LOG_MODE                                                                                                                                                                                      
+--------- ------------                                                                                                                                                                                  
+FREE      ARCHIVELOG                                                                                                                                                                                    
+
+
+ SEQUENCE# NAME                                                         ARCHIVED_AT                                                                                                                     
+---------- ------------------------------------------------------------ -------------------                                                                                                             
+       136 D:\ORACLE_ARCHIVELOG\FREE\ARC0000000136_1245934706.0001      2026-11-25 09:57:30                                                                                                             
+

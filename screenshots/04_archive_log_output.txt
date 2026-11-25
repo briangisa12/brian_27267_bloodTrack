@@ -1,0 +1,60 @@
+
+RUN_AT                                                                                                                                                                                                  
+-------------------                                                                                                                                                                                     
+2026-11-25 09:57:13                                                                                                                                                                                     
+
+
+NAME      LOG_MODE                                                                                                                                                                                      
+--------- ------------                                                                                                                                                                                  
+FREE      NOARCHIVELOG                                                                                                                                                                                  
+
+Database log mode              No Archive Mode
+Automatic archival             Disabled
+Archive destination            C:\app\oracle\dbhomeFree\RDBMS
+Oldest online log sequence     136
+Current log sequence           135
+
+
+System altered.
+
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+ORACLE instance started.
+
+Total System Global Area 1603594920 bytes                                                                                                                                                               
+Fixed Size                  5229224 bytes                                                                                                                                                               
+Variable Size             989855744 bytes                                                                                                                                                               
+Database Buffers          603979776 bytes                                                                                                                                                               
+Redo Buffers                4530176 bytes                                                                                                                                                               
+Database mounted.
+
+Database altered.
+
+
+Database altered.
+
+
+NAME      LOG_MODE                                                                                                                                                                                      
+--------- ------------                                                                                                                                                                                  
+FREE      ARCHIVELOG                                                                                                                                                                                    
+
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            D:\oracle_archivelog\FREE
+Oldest online log sequence     136
+Next log sequence to archive   136
+Current log sequence           135
+
+System altered.
+
+
+no rows selected
+
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                                                                                                                                         
+---------- ------------------------------ ---------- ----------                                                                                                                                         
+         2 PDB$SEED                       READ ONLY  NO                                                                                                                                                 
+         3 FREEPDB1                       READ WRITE NO                                                                                                                                                 
+         4 BR_PDB_27267                   READ WRITE NO                                                                                                                                                 
+         5 WED_27267_BRIAN_BLOODTRACK_DB  READ WRITE NO                                                                                                                                                 

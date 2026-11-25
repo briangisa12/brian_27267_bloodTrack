@@ -1,0 +1,49 @@
+
+RUN_AT                                                                                                                                                                                                  
+-------------------                                                                                                                                                                                     
+2026-11-25 09:39:03                                                                                                                                                                                     
+
+
+Pluggable database created.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+HTTPS_PORT                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      5567                                                                                                                                                                                              
+
+
+Session altered.
+
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED                                                                                                                                         
+---------- ------------------------------ ---------- ----------                                                                                                                                         
+         2 PDB$SEED                       READ ONLY  NO                                                                                                                                                 
+         3 FREEPDB1                       READ WRITE NO                                                                                                                                                 
+         4 BR_PDB_27267                   READ WRITE NO                                                                                                                                                 
+         5 WED_27267_BRIAN_BLOODTRACK_DB  READ WRITE NO                                                                                                                                                 
+
+NAME                                                                                                                             OPEN_MODE  RES                                                         
+-------------------------------------------------------------------------------------------------------------------------------- ---------- ---                                                         
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                    READ WRITE NO                                                          
+
+
+CON_NAME                                                                                                                                                                                                
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+INSTANCE_NAME                                                                                                                    STATE                                                                  
+-------------------------------------------------------------------------------------------------------------------------------- --------------                                                         
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+free                                                                                                                             OPEN                                                                   
+                                                                                                                                                                                                        
+

@@ -97,6 +97,8 @@ docs/proposal/       2-page proposal (.docx)
 docs/presentation/   Phase 0 slides
 docs/business_process/  Phase I diagram and explanation (PDF)
 docs/design/         Phase II normalization, ERD and data dictionary
+database/setup/      Phase III PDB, user, tablespace and archive log scripts
+screenshots/         Phase III evidence (script output and SQL Developer)
 data/raw/            raw dataset exactly as downloaded
 data/dataset_card.md source, licence, size and quality report
 ```
@@ -121,6 +123,33 @@ The raw UCI file (748 donors) is stored unchanged in [data/raw/](data/raw/) and 
 - **Normalization, UNF → 3NF with real rows, field mapping and cleaning checklist:** [docs/design/normalization.md](docs/design/normalization.md)
 - **Logical ERD (crow's-foot):** [docs/design/erd.png](docs/design/erd.png)
 - **Data dictionary:** [docs/design/data_dictionary.md](docs/design/data_dictionary.md)
+
+## Phase III - Database (PDB) Creation
+
+Built on a local **Oracle AI Database 26ai Free (23.26)** installation.
+
+| Item | Value |
+|---|---|
+| Pluggable database | `wed_27267_brian_bloodtrack_db` (open, state saved) |
+| Admin user | `brian_admin` with the DBA role |
+| Data tablespace | `bloodtrack_data`: 100M, autoextend next 10M, max 1G (user's default) |
+| Index tablespace | `bloodtrack_idx`: 50M, autoextend next 10M, max 500M |
+| Temporary tablespace | `bloodtrack_temp`: 50M, autoextend next 10M, max 500M (user's temporary) |
+| Quotas | Unlimited on `bloodtrack_data` and `bloodtrack_idx` |
+| Archive logging | Enabled on the local CDB (ARCHIVELOG), archives in `D:\oracle_archivelog\FREE` |
+| EM Express port | HTTPS 5567. EM Express was removed in Oracle 23ai/26ai, so the evidence uses SQL Developer's DBA panel, as the brief allows |
+
+Scripts in [database/setup/](database/setup/), run in order from the repository root:
+
+1. [01_create_pdb.sql](database/setup/01_create_pdb.sql): create, open and save the state of the PDB; set the HTTPS port
+2. [02_create_user.sql](database/setup/02_create_user.sql): grant DBA to `brian_admin` and test the connection
+3. [03_tablespaces.sql](database/setup/03_tablespaces.sql): data, index and temporary tablespaces, defaults and quotas
+4. [04_archive_log.sql](database/setup/04_archive_log.sql): show the archive log mode, explain why it is a CDB setting, enable ARCHIVELOG (local install only)
+5. [05_verify.sql](database/setup/05_verify.sql): queries proving each setting
+
+Evidence in [screenshots/](screenshots/):
+- spooled output of every script, with date and time (`01_…` to `05_…_output.txt`)
+- SQL Developer screenshots showing the connection as `brian_admin` to the PDB (06), the user's default and temporary tablespaces (07), and the tablespaces with their sizes (08)
 
 ## References
 

@@ -1,0 +1,72 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:32                                                    
+                                                                                                                                                                                                        
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+TABLE_NAME                                                                                                                       TABLESPACE_NAME                                                        
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------                                         
+AUDIT_LOG                                                                                                                        BLOODTRACK_DATA                                                        
+BLOOD_UNITS                                                                                                                      BLOODTRACK_DATA                                                        
+COMPONENT_TYPES                                                                                                                  BLOODTRACK_DATA                                                        
+DONATIONS                                                                                                                        BLOODTRACK_DATA                                                        
+DONATION_SITES                                                                                                                   BLOODTRACK_DATA                                                        
+DONORS                                                                                                                           BLOODTRACK_DATA                                                        
+DONOR_RECALLS                                                                                                                    BLOODTRACK_DATA                                                        
+EXPIRY_ALERTS                                                                                                                    BLOODTRACK_DATA                                                        
+HOLIDAYS                                                                                                                         BLOODTRACK_DATA                                                        
+HOSPITALS                                                                                                                        BLOODTRACK_DATA                                                        
+RECALL_CAMPAIGNS                                                                                                                 BLOODTRACK_DATA                                                        
+
+TABLE_NAME                                                                                                                       TABLESPACE_NAME                                                        
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------                                         
+STG_CLEAN                                                                                                                        BLOODTRACK_DATA                                                        
+STG_CLEANING_LOG                                                                                                                 BLOODTRACK_DATA                                                        
+STG_TRANSFUSION                                                                                                                  BLOODTRACK_DATA                                                        
+UNIT_ISSUES                                                                                                                      BLOODTRACK_DATA                                                        
+
+15 rows selected.
+

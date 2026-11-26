@@ -1,0 +1,118 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:37                                                    
+                                                                                                                                                                                                        
+
+===== 1. Row counts: staging vs tables
+
+CHECK_NAME                                                   VALUE                                                                                                                                      
+------------------------------------------------------- ----------                                                                                                                                      
+Staged rows                                                    748                                                                                                                                      
+Cleaned rows                                                   748                                                                                                                                      
+DONORS (expect = staged rows)                                  748                                                                                                                                      
+DONOR_RECALLS (expect = staged rows)                           748                                                                                                                                      
+Sum of Frequency in staging                                   4125                                                                                                                                      
+DONATIONS (expect = sum of Frequency)                         4125                                                                                                                                      
+Donors who donated in March 2007 (staging)                     178                                                                                                                                      
+DONOR_RECALLS outcome DONATED                                  178                                                                                                                                      
+
+8 rows selected.
+
+Differences explained: one staged row = one donor; it becomes Frequency donation rows,
+so DONATIONS (4125) is larger than the staging table (748). Monetary is not loaded (derived).
+===== 2. Orphans: child rows without a parent (all must be 0)
+
+RELATIONSHIP                      ORPHANS                                                                                                                                                               
+------------------------------ ----------                                                                                                                                                               
+donations -> donors                     0                                                                                                                                                               
+donations -> donation_sites             0                                                                                                                                                               
+blood_units -> donations                0                                                                                                                                                               
+blood_units -> component_types          0                                                                                                                                                               
+unit_issues -> blood_units              0                                                                                                                                                               
+unit_issues -> hospitals                0                                                                                                                                                               
+expiry_alerts -> blood_units            0                                                                                                                                                               
+donor_recalls -> donors                 0                                                                                                                                                               
+donor_recalls -> campaigns              0                                                                                                                                                               
+recall_campaigns -> components          0                                                                                                                                                               
+
+10 rows selected.
+
+===== 3. Constraint state (expect only ENABLED / VALIDATED on tables, and 0 system names)
+
+KIND             STATUS   VALIDATED     CONSTRAINTS                                                                                                                                                     
+---------------- -------- ------------- -----------                                                                                                                                                     
+table constraint ENABLED  VALIDATED              99                                                                                                                                                     
+view constraint  ENABLED  NOT VALIDATED           2                                                                                                                                                     
+
+View constraints (WITH CHECK OPTION, WITH READ ONLY) are always reported NOT VALIDATED by Oracle:
+they are checked on each DML through the view, there are no existing rows to validate.
+
+SYSTEM_NAMED_CONSTRAINTS                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                       0                                                                                                                                                                                
+
+===== 4. Round trip: rebuild the raw Frequency, Monetary and Recency from the 3NF tables
+(mismatches must be 0; Time is checked for the SPREAD rows, whose first date is exact)
+
+FREQUENCY_MISMATCH MONETARY_MISMATCH RECENCY_MISMATCH TIME_MISMATCH                                                                                                                                     
+------------------ ----------------- ---------------- -------------                                                                                                                                     
+                 0                 0                0             0                                                                                                                                     
+
+===== 5. Demo record: raw row 2 traced into the tables
+
+FILE_LINE_ RECENCY_TXT          FREQUENCY_TXT        MONETARY_TXT         TIME_TXT             DONATED_MAR_TXT                                                                                          
+---------- -------------------- -------------------- -------------------- -------------------- --------------------                                                                                     
+3          0                    13                   3250                 28                   1                                                                                                        
+
+
+  DONOR_ID SOURCE_ROW_NO STATUS                                                                                                                                                                         
+---------- ------------- ----------                                                                                                                                                                     
+         2             2 ACTIVE                                                                                                                                                                         
+
+
+DONATION_ID DONATION_  VOLUME_CC I                                                                                                                                                                      
+----------- --------- ---------- -                                                                                                                                                                      
+         51 01-NOV-04        250 N                                                                                                                                                                      
+         52 11-JAN-05        250 Y                                                                                                                                                                      
+         53 23-MAR-05        250 Y                                                                                                                                                                      
+         54 02-JUN-05        250 Y                                                                                                                                                                      
+         55 11-AUG-05        250 Y                                                                                                                                                                      
+         56 21-OCT-05        250 Y                                                                                                                                                                      
+         57 31-DEC-05        250 Y                                                                                                                                                                      
+         58 12-MAR-06        250 Y                                                                                                                                                                      
+         59 22-MAY-06        250 Y                                                                                                                                                                      
+         60 01-AUG-06        250 Y                                                                                                                                                                      
+         61 10-OCT-06        250 Y                                                                                                                                                                      
+         62 20-DEC-06        250 Y                                                                                                                                                                      
+         63 01-MAR-07        250 N                                                                                                                                                                      
+
+13 rows selected.
+
+
+  DONOR_ID SOURCE_ROW_NO  DONATIONS   TOTAL_CC FIRST_DON LAST_DONA                                                                                                                                      
+---------- ------------- ---------- ---------- --------- ---------                                                                                                                                      
+         2             2         13       3250 01-NOV-04 01-MAR-07                                                                                                                                      
+
+
+ RECALL_ID CAMPAIGN_ID OUTCOME                                                                                                                                                                          
+---------- ----------- ------------                                                                                                                                                                     
+         2           1 DONATED                                                                                                                                                                          
+
+
+   UNIT_ID DONATION_ID COMPO EXPIRY_DA STATUS                                                                                                                                                           
+---------- ----------- ----- --------- ----------                                                                                                                                                       
+         7          58 FFP   12-MAR-07 AVAILABLE                                                                                                                                                        
+         8          59 FFP   22-MAY-07 AVAILABLE                                                                                                                                                        
+         9          60 FFP   01-AUG-07 AVAILABLE                                                                                                                                                        
+        10          61 FFP   10-OCT-07 AVAILABLE                                                                                                                                                        
+        11          62 FFP   20-DEC-07 AVAILABLE                                                                                                                                                        
+        12          63 PLT   06-MAR-07 AVAILABLE                                                                                                                                                        
+        13          63 RBC   12-APR-07 AVAILABLE                                                                                                                                                        
+        14          63 FFP   29-FEB-08 AVAILABLE                                                                                                                                                        
+
+8 rows selected.
+

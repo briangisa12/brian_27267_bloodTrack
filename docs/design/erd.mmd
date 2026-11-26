@@ -1,0 +1,93 @@
+erDiagram
+    COMPONENT_TYPES ||--o{ BLOOD_UNITS : "fk_blood_units_component_types (NO ACTION)"
+    DONATIONS ||--o{ BLOOD_UNITS : "fk_blood_units_donations (CASCADE)"
+    DONATION_SITES ||--o{ DONATIONS : "fk_donations_donation_sites (NO ACTION)"
+    DONORS ||--o{ DONATIONS : "fk_donations_donors (NO ACTION)"
+    DONORS ||--o{ DONOR_RECALLS : "fk_donor_recalls_donors (CASCADE)"
+    RECALL_CAMPAIGNS ||--o{ DONOR_RECALLS : "fk_donor_recalls_recall_campaigns (CASCADE)"
+    BLOOD_UNITS ||--o{ EXPIRY_ALERTS : "fk_expiry_alerts_blood_units (CASCADE)"
+    COMPONENT_TYPES |o--o{ RECALL_CAMPAIGNS : "fk_recall_campaigns_component_types (SET NULL)"
+    BLOOD_UNITS ||--o| UNIT_ISSUES : "fk_unit_issues_blood_units (NO ACTION)"
+    HOSPITALS ||--o{ UNIT_ISSUES : "fk_unit_issues_hospitals (NO ACTION)"
+
+    AUDIT_LOG {
+        NUMBER(12) audit_id PK "identity"
+        VARCHAR2(30) table_name "NN"
+        VARCHAR2(10) operation "NN, CK"
+        VARCHAR2(40) record_id
+        VARCHAR2(128) performed_by "NN, default USER"
+        TIMESTAMP performed_at "NN, default SYSTIMESTAMP"
+        VARCHAR2(10) outcome "NN, CK, default ALLOWED"
+        VARCHAR2(4000) message
+    }
+    BLOOD_UNITS {
+        NUMBER(10) unit_id PK "identity"
+        NUMBER(10) donation_id FK, UK "NN"
+        VARCHAR2(5) component_code FK, UK "NN"
+        DATE expiry_date "NN"
+        VARCHAR2(10) status "NN, CK, default AVAILABLE"
+    }
+    COMPONENT_TYPES {
+        VARCHAR2(5) component_code PK "CK"
+        VARCHAR2(50) component_name UK "NN"
+        NUMBER(4) shelf_life_days "NN, CK"
+    }
+    DONATIONS {
+        NUMBER(10) donation_id PK "identity"
+        NUMBER(10) donor_id FK, UK "NN"
+        NUMBER(5) site_id FK "NN"
+        DATE donation_date UK "NN, CK"
+        NUMBER(4) volume_cc "NN, CK, default 250"
+        CHAR(1) is_date_estimated "NN, CK, default N"
+        VARCHAR2(10) screening_result "NN, CK, default PENDING"
+    }
+    DONATION_SITES {
+        NUMBER(5) site_id PK "identity"
+        VARCHAR2(100) site_name UK "NN"
+        VARCHAR2(60) city "NN"
+        VARCHAR2(10) site_type "NN, CK, default CENTRE"
+    }
+    DONORS {
+        NUMBER(10) donor_id PK "identity"
+        NUMBER(4) source_row_no UK "CK"
+        VARCHAR2(10) status "NN, CK, default ACTIVE"
+        VARCHAR2(200) deferral_reason
+        DATE deferred_until "CK"
+    }
+    DONOR_RECALLS {
+        NUMBER(10) recall_id PK "identity"
+        NUMBER(10) donor_id FK, UK "NN"
+        NUMBER(10) campaign_id FK, UK "NN"
+        NUMBER(5_2) return_score "CK"
+        VARCHAR2(12) outcome "NN, CK, default PENDING"
+        DATE contacted_on
+    }
+    EXPIRY_ALERTS {
+        NUMBER(12) alert_id PK "identity"
+        NUMBER(10) unit_id FK, UK "NN"
+        DATE alert_date UK "NN, default TRUNC(SYSDATE)"
+        VARCHAR2(10) status "NN, CK, default OPEN"
+    }
+    HOLIDAYS {
+        DATE holiday_date PK "CK"
+        VARCHAR2(60) holiday_name "NN"
+    }
+    HOSPITALS {
+        NUMBER(5) hospital_id PK "identity"
+        VARCHAR2(100) hospital_name UK "NN"
+        VARCHAR2(60) district "NN"
+    }
+    RECALL_CAMPAIGNS {
+        NUMBER(10) campaign_id PK "identity"
+        VARCHAR2(100) campaign_name UK "NN"
+        VARCHAR2(10) campaign_type "NN, CK, default ROUTINE"
+        DATE start_date "NN, default TRUNC(SYSDATE)"
+        VARCHAR2(5) component_code FK
+    }
+    UNIT_ISSUES {
+        NUMBER(10) issue_id PK "identity"
+        NUMBER(10) unit_id FK, UK "NN"
+        NUMBER(5) hospital_id FK "NN"
+        DATE issue_date "NN, default SYSDATE"
+        VARCHAR2(128) issued_by "NN, default USER"
+    }

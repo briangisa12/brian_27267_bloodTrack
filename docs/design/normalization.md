@@ -21,7 +21,7 @@ row 5:  1 ,24,6000,77 ,0
 Assumptions used to turn months into dates (used again in Phase IV):
 
 - **Reference date:** 1 March 2007 (the "March 2007" in the data). A donation *k* months before it is dated reference − *k* months.
-- **Spacing:** the first donation is `Time` months back and the last is `Recency` months back. The other donations are spaced evenly between them and rounded to whole months. These middle dates are estimates, flagged with `is_date_estimated = Y`.
+- **Spacing:** the first donation is `Time` months back and the last is `Recency` months back. The donations in between are spaced evenly in **days** between those two dates (spacing by whole months would have given 43 duplicate dates). These middle dates are estimates, flagged with `is_date_estimated = Y`. For the 34 donors whose first and last month are the same (see the dataset card), the donations are placed 7 days apart, ending on the last-donation date.
 - **Site:** the file does not record where each donation was made, so every historical donation goes to the Hsin-Chu centre (site 1).
 
 ---
@@ -32,10 +32,10 @@ One row per donor, with the donations as a repeating group (`donations` holds a 
 
 | donor (row) | Recency | Frequency | Monetary | Time | donated Mar 2007 | donations (months before ref.) | site |
 |---|---|---|---|---|---|---|---|
-| 1 | 2 | 50 | 12500 | 98 | 1 | 98, 96, …, 4, 2 (50 values) | Hsin-Chu centre, Hsin-Chu City |
-| 2 | 0 | 13 | 3250 | 28 | 1 | 28, 26, …, 2, 0 (13 values) | Hsin-Chu centre, Hsin-Chu City |
-| 3 | 1 | 16 | 4000 | 35 | 1 | 35, 33, …, 3, 1 (16 values) | Hsin-Chu centre, Hsin-Chu City |
-| 5 | 1 | 24 | 6000 | 77 | 0 | 77, 74, …, 4, 1 (24 values) | Hsin-Chu centre, Hsin-Chu City |
+| 1 | 2 | 50 | 12500 | 98 | 1 | 50 donations from 98 to 2 months back | Hsin-Chu centre, Hsin-Chu City |
+| 2 | 0 | 13 | 3250 | 28 | 1 | 13 donations from 28 to 0 months back | Hsin-Chu centre, Hsin-Chu City |
+| 3 | 1 | 16 | 4000 | 35 | 1 | 16 donations from 35 to 1 month back | Hsin-Chu centre, Hsin-Chu City |
+| 5 | 1 | 24 | 6000 | 77 | 0 | 24 donations from 77 to 1 month back | Hsin-Chu centre, Hsin-Chu City |
 
 Problems: the donations column holds many values, so it cannot be searched, counted or linked to blood units. Totals such as `Monetary` repeat information already in `Frequency`.
 
@@ -99,7 +99,7 @@ DONATIONS (3NF):
 | donation_id | donor_id | site_id | donation_date | volume_cc | is_date_estimated |
 |---|---|---|---|---|---|
 | 1 | 1 | 1 | 1999-01-01 | 250 | N |
-| 2 | 1 | 1 | 1999-03-01 | 250 | Y |
+| 2 | 1 | 1 | 1999-03-02 | 250 | Y |
 | 51 | 2 | 1 | 2004-11-01 | 250 | N |
 | 63 | 2 | 1 | 2007-03-01 | 250 | N |
 
@@ -145,9 +145,9 @@ BLOOD_UNITS (3NF), units from donation 63 (donor 2, 2007-03-01):
 
 | unit_id | donation_id | component_code | expiry_date | status |
 |---|---|---|---|---|
-| 1 | 63 | RBC | 2007-04-12 | AVAILABLE |
-| 2 | 63 | PLT | 2007-03-06 | AVAILABLE |
-| 3 | 63 | FFP | 2008-02-29 | AVAILABLE |
+| 12 | 63 | PLT | 2007-03-06 | AVAILABLE |
+| 13 | 63 | RBC | 2007-04-12 | AVAILABLE |
+| 14 | 63 | FFP | 2008-02-29 | AVAILABLE |
 
 Shelf lives are the standard values planned since Phase 0 and are checked again in Phase IV.
 
@@ -195,4 +195,4 @@ Raw row 2: `0 ,13,3250,28 ,1`
 | `Recency` = 0 | `DONATIONS` row 63: last donation, 2007-03-01 |
 | `Monetary` = 3250 | Not stored; equals 13 × 250, the sum of `volume_cc` |
 | March 2007 = 1 | `DONOR_RECALLS`: donor 2, campaign 1, outcome DONATED |
-| (donation 63) | `BLOOD_UNITS` 1–3: RBC, PLT and FFP with their expiry dates |
+| (donation 63) | `BLOOD_UNITS` 12–14: PLT, RBC and FFP with their expiry dates |

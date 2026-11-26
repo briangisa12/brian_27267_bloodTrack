@@ -1,0 +1,143 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:36                                                    
+                                                                                                                                                                                                        
+
+===== Rule 1 ON DELETE CASCADE: fk_expiry_alerts_blood_units
+Unit with an open expiry alert, before the delete:
+
+TARGET_UNIT                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+         35                                                                                                                                                                                             
+
+old   1: SELECT unit_id, component_code, expiry_date, status FROM blood_units WHERE unit_id = &target_unit
+new   1: SELECT unit_id, component_code, expiry_date, status FROM blood_units WHERE unit_id =         35
+
+   UNIT_ID COMPO EXPIRY_DA STATUS                                                                                                                                                                       
+---------- ----- --------- ----------                                                                                                                                                                   
+        35 FFP   03-MAR-07 AVAILABLE                                                                                                                                                                    
+
+old   1: SELECT alert_id, unit_id, alert_date, status FROM expiry_alerts WHERE unit_id = &target_unit
+new   1: SELECT alert_id, unit_id, alert_date, status FROM expiry_alerts WHERE unit_id =         35
+
+  ALERT_ID    UNIT_ID ALERT_DAT STATUS                                                                                                                                                                  
+---------- ---------- --------- ----------                                                                                                                                                              
+        17         35 01-MAR-07 OPEN                                                                                                                                                                    
+
+old   1: DELETE FROM blood_units WHERE unit_id = &target_unit
+new   1: DELETE FROM blood_units WHERE unit_id =         35
+
+1 row deleted.
+
+After deleting the unit, its alerts were deleted too (expect 0):
+old   1: SELECT COUNT(*) AS alerts_left FROM expiry_alerts WHERE unit_id = &target_unit
+new   1: SELECT COUNT(*) AS alerts_left FROM expiry_alerts WHERE unit_id =         35
+
+ALERTS_LEFT                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+          0                                                                                                                                                                                             
+
+
+Rollback complete.
+
+===== Rule 1b ON DELETE CASCADE (two levels): fk_blood_units_donations
+Donation whose units are not issued, before the delete:
+
+TARGET_DONATION                                                                                                                                                                                         
+---------------                                                                                                                                                                                         
+           4018                                                                                                                                                                                         
+
+old   1: SELECT unit_id, component_code, status FROM blood_units WHERE donation_id = &target_donation
+new   1: SELECT unit_id, component_code, status FROM blood_units WHERE donation_id =       4018
+
+   UNIT_ID COMPO STATUS                                                                                                                                                                                 
+---------- ----- ----------                                                                                                                                                                             
+       947 FFP   AVAILABLE                                                                                                                                                                              
+
+old   1: DELETE FROM donations WHERE donation_id = &target_donation
+new   1: DELETE FROM donations WHERE donation_id =       4018
+
+1 row deleted.
+
+After deleting the donation, its units were deleted too (expect 0):
+old   1: SELECT COUNT(*) AS units_left FROM blood_units WHERE donation_id = &target_donation
+new   1: SELECT COUNT(*) AS units_left FROM blood_units WHERE donation_id =       4018
+
+UNITS_LEFT                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+
+Rollback complete.
+
+===== Rule 2 ON DELETE SET NULL: fk_recall_campaigns_component_types
+A retired component (cryoprecipitate) targeted by an urgent campaign:
+
+1 row created.
+
+
+1 row created.
+
+
+CAMPAIGN_ID CAMPAIGN_NAME                                                                                        CAMPAIGN_T COMPO                                                                       
+----------- ---------------------------------------------------------------------------------------------------- ---------- -----                                                                       
+          2 Urgent CRYO test campaign                                                                            URGENT     CRYO                                                                        
+
+
+1 row deleted.
+
+After deleting the component, the campaign is kept and its component_code is NULL:
+
+CAMPAIGN_ID CAMPAIGN_NAME                                                                                        CAMPAIGN_T COMPON                                                                      
+----------- ---------------------------------------------------------------------------------------------------- ---------- ------                                                                      
+          2 Urgent CRYO test campaign                                                                            URGENT     (null)                                                                      
+
+
+Rollback complete.
+
+===== Rule 3 NO ACTION: fk_donations_donors
+Donor 1 has donations:
+
+DONATIONS_OF_DONOR_1                                                                                                                                                                                    
+--------------------                                                                                                                                                                                    
+                  50                                                                                                                                                                                    
+
+Deleting the donor must be rejected (expect ORA-02292 fk_donations_donors):
+DELETE FROM donors WHERE donor_id = 1
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (BRIAN_ADMIN.FK_DONATIONS_DONORS) violated - child record found 
+Help: https://docs.oracle.com/error-help/db/ora-02292/ 
+
+
+
+DONATIONS_STILL_THERE                                                                                                                                                                                   
+---------------------                                                                                                                                                                                   
+                   50                                                                                                                                                                                   
+
+
+Rollback complete.
+
+===== Rule 3b NO ACTION: fk_unit_issues_blood_units (issued unit is evidence)
+
+ISSUED_UNIT                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+         19                                                                                                                                                                                             
+
+Deleting an issued unit must be rejected (expect ORA-02292 fk_unit_issues_blood_units):
+old   1: DELETE FROM blood_units WHERE unit_id = &issued_unit
+new   1: DELETE FROM blood_units WHERE unit_id =         19
+DELETE FROM blood_units WHERE unit_id =         19
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (BRIAN_ADMIN.FK_UNIT_ISSUES_BLOOD_UNITS) violated - child record found 
+Help: https://docs.oracle.com/error-help/db/ora-02292/ 
+
+
+
+Rollback complete.
+

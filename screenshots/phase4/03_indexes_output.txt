@@ -1,0 +1,79 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:33                                                    
+                                                                                                                                                                                                        
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+INDEX_NAME                                 TABLE_NAME         UNIQUENES INDEX_TYPE                  TABLESPACE_NAME                COLUMNS                                                              
+------------------------------------------ ------------------ --------- --------------------------- ------------------------------ ---------------------------------------------                        
+IDX_AUDIT_LOG_PERFORMED_AT                 AUDIT_LOG          NONUNIQUE NORMAL                      BLOODTRACK_IDX                 PERFORMED_AT                                                         
+PK_AUDIT_LOG                               AUDIT_LOG          UNIQUE    NORMAL                      BLOODTRACK_IDX                 AUDIT_ID                                                             
+IDX_BLOOD_UNITS_COMPONENT_STATUS_EXPIRY    BLOOD_UNITS        NONUNIQUE NORMAL                      BLOODTRACK_IDX                 COMPONENT_CODE, STATUS, EXPIRY_DATE                                  
+IDX_BLOOD_UNITS_STATUS_EXPIRY              BLOOD_UNITS        NONUNIQUE NORMAL                      BLOODTRACK_IDX                 STATUS, EXPIRY_DATE                                                  
+PK_BLOOD_UNITS                             BLOOD_UNITS        UNIQUE    NORMAL                      BLOODTRACK_IDX                 UNIT_ID                                                              
+UQ_BLOOD_UNITS_DONATION_COMPONENT          BLOOD_UNITS        UNIQUE    NORMAL                      BLOODTRACK_IDX                 DONATION_ID, COMPONENT_CODE                                          
+PK_COMPONENT_TYPES                         COMPONENT_TYPES    UNIQUE    NORMAL                      BLOODTRACK_IDX                 COMPONENT_CODE                                                       
+UQ_COMPONENT_TYPES_COMPONENT_NAME          COMPONENT_TYPES    UNIQUE    NORMAL                      BLOODTRACK_IDX                 COMPONENT_NAME                                                       
+IDX_DONATIONS_DONATION_DATE                DONATIONS          NONUNIQUE NORMAL                      BLOODTRACK_IDX                 DONATION_DATE                                                        
+IDX_DONATIONS_SITE_ID                      DONATIONS          NONUNIQUE NORMAL                      BLOODTRACK_IDX                 SITE_ID                                                              
+PK_DONATIONS                               DONATIONS          UNIQUE    NORMAL                      BLOODTRACK_IDX                 DONATION_ID                                                          
+
+INDEX_NAME                                 TABLE_NAME         UNIQUENES INDEX_TYPE                  TABLESPACE_NAME                COLUMNS                                                              
+------------------------------------------ ------------------ --------- --------------------------- ------------------------------ ---------------------------------------------                        
+UQ_DONATIONS_DONOR_DATE                    DONATIONS          UNIQUE    NORMAL                      BLOODTRACK_IDX                 DONOR_ID, DONATION_DATE                                              
+PK_DONATION_SITES                          DONATION_SITES     UNIQUE    NORMAL                      BLOODTRACK_IDX                 SITE_ID                                                              
+UQ_DONATION_SITES_SITE_NAME                DONATION_SITES     UNIQUE    NORMAL                      BLOODTRACK_IDX                 SITE_NAME                                                            
+PK_DONORS                                  DONORS             UNIQUE    NORMAL                      BLOODTRACK_IDX                 DONOR_ID                                                             
+UQ_DONORS_SOURCE_ROW_NO                    DONORS             UNIQUE    NORMAL                      BLOODTRACK_IDX                 SOURCE_ROW_NO                                                        
+IDX_DONOR_RECALLS_CAMPAIGN_ID              DONOR_RECALLS      NONUNIQUE NORMAL                      BLOODTRACK_IDX                 CAMPAIGN_ID                                                          
+PK_DONOR_RECALLS                           DONOR_RECALLS      UNIQUE    NORMAL                      BLOODTRACK_IDX                 RECALL_ID                                                            
+UQ_DONOR_RECALLS_DONOR_CAMPAIGN            DONOR_RECALLS      UNIQUE    NORMAL                      BLOODTRACK_IDX                 DONOR_ID, CAMPAIGN_ID                                                
+PK_EXPIRY_ALERTS                           EXPIRY_ALERTS      UNIQUE    NORMAL                      BLOODTRACK_IDX                 ALERT_ID                                                             
+UQ_EXPIRY_ALERTS_UNIT_DATE                 EXPIRY_ALERTS      UNIQUE    NORMAL                      BLOODTRACK_IDX                 UNIT_ID, ALERT_DATE                                                  
+PK_HOLIDAYS                                HOLIDAYS           UNIQUE    NORMAL                      BLOODTRACK_IDX                 HOLIDAY_DATE                                                         
+
+INDEX_NAME                                 TABLE_NAME         UNIQUENES INDEX_TYPE                  TABLESPACE_NAME                COLUMNS                                                              
+------------------------------------------ ------------------ --------- --------------------------- ------------------------------ ---------------------------------------------                        
+IDX_HOSPITALS_UPPER_NAME                   HOSPITALS          UNIQUE    FUNCTION-BASED NORMAL       BLOODTRACK_IDX                 SYS_NC00004$                                                         
+PK_HOSPITALS                               HOSPITALS          UNIQUE    NORMAL                      BLOODTRACK_IDX                 HOSPITAL_ID                                                          
+UQ_HOSPITALS_HOSPITAL_NAME                 HOSPITALS          UNIQUE    NORMAL                      BLOODTRACK_IDX                 HOSPITAL_NAME                                                        
+IDX_RECALL_CAMPAIGNS_COMPONENT_CODE        RECALL_CAMPAIGNS   NONUNIQUE NORMAL                      BLOODTRACK_IDX                 COMPONENT_CODE                                                       
+PK_RECALL_CAMPAIGNS                        RECALL_CAMPAIGNS   UNIQUE    NORMAL                      BLOODTRACK_IDX                 CAMPAIGN_ID                                                          
+UQ_RECALL_CAMPAIGNS_CAMPAIGN_NAME          RECALL_CAMPAIGNS   UNIQUE    NORMAL                      BLOODTRACK_IDX                 CAMPAIGN_NAME                                                        
+IDX_UNIT_ISSUES_HOSPITAL_ID                UNIT_ISSUES        NONUNIQUE NORMAL                      BLOODTRACK_IDX                 HOSPITAL_ID                                                          
+PK_UNIT_ISSUES                             UNIT_ISSUES        UNIQUE    NORMAL                      BLOODTRACK_IDX                 ISSUE_ID                                                             
+UQ_UNIT_ISSUES_UNIT_ID                     UNIT_ISSUES        UNIQUE    NORMAL                      BLOODTRACK_IDX                 UNIT_ID                                                              
+
+31 rows selected.
+

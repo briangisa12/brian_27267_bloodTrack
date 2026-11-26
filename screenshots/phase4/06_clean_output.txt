@@ -1,0 +1,62 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:34                                                    
+                                                                                                                                                                                                        
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Table created.
+
+Step 1 Trim Recency: 748 rows                                                                                                                                                                           
+Step 2 Trim Time: 748 rows                                                                                                                                                                              
+Step 3 Trim other fields: 0 rows                                                                                                                                                                        
+Step 4 Rows failing number conversion: 0 rows                                                                                                                                                           
+Step 5 Convert text to NUMBER: 748 rows                                                                                                                                                                 
+Step 6 Merge spelling variants: 0 rows                                                                                                                                                                  
+Step 7 Duplicate rows removed: 0 rows                                                                                                                                                                   
+Step 8 Monetary <> Frequency x 250: 0 rows                                                                                                                                                              
+Step 9 Flag same-month donors: 34 rows                                                                                                                                                                  
+Step 10 Flag average gap < 56 days: 48 rows                                                                                                                                                             
+
+PL/SQL procedure successfully completed.
+
+
+   STEP_NO STEP_NAME                        ROWS_CHANGED NOTE                                                                                                                                           
+---------- -------------------------------- ------------ ------------------------------------------------------------------------------------------                                                     
+         1 Trim Recency                              748 Trailing space removed                                                                                                                         
+         2 Trim Time                                 748 Trailing space removed                                                                                                                         
+         3 Trim other fields                           0 Nothing to trim                                                                                                                                
+         4 Rows failing number conversion              0 Must be 0 before converting                                                                                                                    
+         5 Convert text to NUMBER                    748 file line number minus header = source_row_no                                                                                                  
+         6 Merge spelling variants                     0 No free-text categories; flag values outside 0/1 = 0                                                                                           
+         7 Duplicate rows removed                      0 215 identical rows found and kept as separate donors                                                                                           
+         8 Monetary <> Frequency x 250                 0 Monetary is derived and not loaded                                                                                                             
+         9 Flag same-month donors                     34 Several donations but first month = last month: spaced 7 days apart                                                                            
+        10 Flag average gap < 56 days                 48 Loaded as historical fact; eligibility trigger applies to new donations only                                                                   
+
+10 rows selected.
+
+
+DATE_RULE        DONORS                                                                                                                                                                                 
+------------ ----------                                                                                                                                                                                 
+SAME_MONTH           34                                                                                                                                                                                 
+SINGLE              158                                                                                                                                                                                 
+SPREAD              556                                                                                                                                                                                 
+
+
+SOURCE_ROW_NO  RECENCY_M FREQUENCY_N MONETARY_CC     TIME_M DONATED_MAR DATE_RULE    S                                                                                                                  
+------------- ---------- ----------- ----------- ---------- ----------- ------------ -                                                                                                                  
+            1          2          50       12500         98           1 SPREAD       N                                                                                                                  
+            2          0          13        3250         28           1 SPREAD       N                                                                                                                  
+            3          1          16        4000         35           1 SPREAD       N                                                                                                                  
+            5          1          24        6000         77           0 SPREAD       N                                                                                                                  
+

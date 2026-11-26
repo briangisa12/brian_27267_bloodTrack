@@ -1,0 +1,138 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:35                                                    
+                                                                                                                                                                                                        
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+748 rows created.
+
+
+4125 rows created.
+
+
+748 rows created.
+
+
+947 rows created.
+
+
+6 rows created.
+
+
+6 rows updated.
+
+
+28 rows created.
+
+
+Commit complete.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+TABLE_NAME            ROW_COUNT                                                                                                                                                                         
+-------------------- ----------                                                                                                                                                                         
+DONATION_SITES                2                                                                                                                                                                         
+COMPONENT_TYPES               3                                                                                                                                                                         
+HOSPITALS                     3                                                                                                                                                                         
+RECALL_CAMPAIGNS              1                                                                                                                                                                         
+HOLIDAYS                      9                                                                                                                                                                         
+DONORS                      748                                                                                                                                                                         
+DONATIONS                  4125                                                                                                                                                                         
+DONOR_RECALLS               748                                                                                                                                                                         
+BLOOD_UNITS                 947                                                                                                                                                                         
+UNIT_ISSUES                   6                                                                                                                                                                         
+EXPIRY_ALERTS                28                                                                                                                                                                         
+
+TABLE_NAME            ROW_COUNT                                                                                                                                                                         
+-------------------- ----------                                                                                                                                                                         
+AUDIT_LOG                     0                                                                                                                                                                         
+
+12 rows selected.
+

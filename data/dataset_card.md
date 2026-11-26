@@ -55,6 +55,7 @@ Checked on all 748 records. Cleaning happens in Phase IV.
 | 13 | Ranges | `Recency` 0–74, `Frequency` 1–50, `Monetary` 250–12,500, `Time` 2–98 |
 | 14 | Target balance | 178 donated in March 2007 (23.8%), 570 did not |
 | 15 | Total donations described | 4,125 (sum of `Frequency`) |
+| 16 | Several donations but `Time` = `Recency` (first and last donation in the same rounded month) | 34 donors (found in Phase IV) |
 
 ## Sample records (first 3 rows, as stored)
 

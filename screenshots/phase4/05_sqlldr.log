@@ -1,0 +1,54 @@
+
+SQL*Loader: Release 23.26.3.0.0 - Production on Wed Nov 25 11:34:34 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   database/dml/transfusion.ctl
+Data File:      data/raw/transfusion.data
+  Bad File:     screenshots/phase4/05_sqlldr.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 50
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+Silent options: FEEDBACK
+Table STG_TRANSFUSION, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+FILE_LINE_NO                                              RECNUM
+RECENCY_TXT                         FIRST    20   ,  O(") CHARACTER            
+FREQUENCY_TXT                        NEXT    20   ,  O(") CHARACTER            
+MONETARY_TXT                         NEXT    20   ,  O(") CHARACTER            
+TIME_TXT                             NEXT    20   ,  O(") CHARACTER            
+DONATED_MAR_TXT                      NEXT    20   ,  O(") CHARACTER            
+
+
+Table STG_TRANSFUSION:
+  748 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:                  33250 bytes(250 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:           748
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Wed Nov 25 11:34:34 2026
+Run ended on Wed Nov 25 11:34:34 2026
+
+Elapsed time was:     00:00:00.17
+CPU time was:         00:00:00.03

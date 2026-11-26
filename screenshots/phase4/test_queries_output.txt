@@ -1,0 +1,162 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-11-25 11:34:37                                                    
+                                                                                                                                                                                                        
+
+===== Join 1: units issued, with component, donor and hospital (4 tables)
+
+  ISSUE_ID    UNIT_ID COMPONENT_NAME           DONOR_ID HOSPITAL_NAME        ISSUE_DAT                                                                                                                  
+---------- ---------- ---------------------- ---------- -------------------- ---------                                                                                                                  
+         1         19 Red blood cells                 3 Sample Hospital A    01-MAR-07                                                                                                                  
+         2         29 Red blood cells                 5 Sample Hospital B    01-MAR-07                                                                                                                  
+         3         44 Red blood cells                 8 Sample Hospital C    01-MAR-07                                                                                                                  
+         4         70 Red blood cells                14 Sample Hospital A    01-MAR-07                                                                                                                  
+         5        136 Red blood cells                31 Sample Hospital B    01-MAR-07                                                                                                                  
+         6        252 Red blood cells                70 Sample Hospital C    01-MAR-07                                                                                                                  
+
+6 rows selected.
+
+===== Join 2: open expiry alerts with days left on the alert date
+
+  ALERT_ID    UNIT_ID COMPO EXPIRY_DA  DAYS_LEFT                                                                                                                                                        
+---------- ---------- ----- --------- ----------                                                                                                                                                        
+         1         84 FFP   01-MAR-07          0                                                                                                                                                        
+         2        309 FFP   01-MAR-07          0                                                                                                                                                        
+         3        546 FFP   01-MAR-07          0                                                                                                                                                        
+         4        550 FFP   01-MAR-07          0                                                                                                                                                        
+         5        581 FFP   01-MAR-07          0                                                                                                                                                        
+         6        708 FFP   01-MAR-07          0                                                                                                                                                        
+         7        885 FFP   01-MAR-07          0                                                                                                                                                        
+         8        919 FFP   01-MAR-07          0                                                                                                                                                        
+         9         46 FFP   02-MAR-07          1                                                                                                                                                        
+        10        320 FFP   02-MAR-07          1                                                                                                                                                        
+
+10 rows selected.
+
+===== GROUP BY 1: donations per year
+
+      YEAR  DONATIONS     LITRES                                                                                                                                                                        
+---------- ---------- ----------                                                                                                                                                                        
+      1999         66       16.5                                                                                                                                                                        
+      2000        120         30                                                                                                                                                                        
+      2001        209      52.25                                                                                                                                                                        
+      2002        300         75                                                                                                                                                                        
+      2003        472        118                                                                                                                                                                        
+      2004        730      182.5                                                                                                                                                                        
+      2005       1097     274.25                                                                                                                                                                        
+      2006        944        236                                                                                                                                                                        
+      2007        187      46.75                                                                                                                                                                        
+
+9 rows selected.
+
+===== GROUP BY 2: March 2007 recall outcome by number of past donations (with HAVING)
+
+PAST     DONORS   RETURNED RETURN_RATE_PCT                                                                                                                                                              
+---- ---------- ---------- ---------------                                                                                                                                                              
+1           158         20            12.7                                                                                                                                                              
+2-5         323         66            20.4                                                                                                                                                              
+6-10        164         54            32.9                                                                                                                                                              
+11+         103         38            36.9                                                                                                                                                              
+
+===== Subquery 1: donors eligible on the reference date (last donation 56+ days before) who did NOT return
+
+ELIGIBLE_NOT_RETURNED                                                                                                                                                                                   
+---------------------                                                                                                                                                                                   
+                  560                                                                                                                                                                                   
+
+===== Subquery 2: donors with more donations than the average donor (top 10)
+
+  DONOR_ID  DONATIONS FIRST_DON LAST_DONA                                                                                                                                                               
+---------- ---------- --------- ---------                                                                                                                                                               
+         1         50 01-JAN-99 01-JAN-07                                                                                                                                                               
+        10         46 01-JAN-99 01-OCT-06                                                                                                                                                               
+       504         44 01-JAN-99 01-JAN-07                                                                                                                                                               
+       501         43 01-JAN-00 01-JAN-07                                                                                                                                                               
+       506         41 01-JAN-99 01-JAN-07                                                                                                                                                               
+       342         38 01-JAN-99 01-APR-05                                                                                                                                                               
+       503         34 01-OCT-00 01-JAN-07                                                                                                                                                               
+       518         33 01-JAN-99 01-NOV-06                                                                                                                                                               
+       505         26 01-NOV-00 01-MAR-07                                                                                                                                                               
+         5         24 01-OCT-00 01-FEB-07                                                                                                                                                               
+
+10 rows selected.
+
+===== Subquery 3: components with no AVAILABLE unit (NOT EXISTS)
+
+no rows selected
+
+===== View: vw_donation_history (donor 2)
+
+  DONOR_ID DONATION_ID DONATION_  VOLUME_CC I SITE_NAME                                                                                                                                                 
+---------- ----------- --------- ---------- - ----------------------------------------------------------------------------------------------------                                                      
+         2          51 01-NOV-04        250 N Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          52 11-JAN-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          53 23-MAR-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          54 02-JUN-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          55 11-AUG-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          56 21-OCT-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          57 31-DEC-05        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          58 12-MAR-06        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          59 22-MAY-06        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          60 01-AUG-06        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          61 10-OCT-06        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          62 20-DEC-06        250 Y Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+         2          63 01-MAR-07        250 N Hsin-Chu Blood Transfusion Service Center                                                                                                                 
+
+13 rows selected.
+
+===== View: vw_unit_stock (first 10 units to expire)
+
+   UNIT_ID COMPONENT_NAME         STATUS     EXPIRY_DA DONATION_   DONOR_ID                                                                                                                             
+---------- ---------------------- ---------- --------- --------- ----------                                                                                                                             
+        84 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06         18                                                                                                                             
+       309 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06         95                                                                                                                             
+       546 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        255                                                                                                                             
+       550 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        260                                                                                                                             
+       581 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        313                                                                                                                             
+       708 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        517                                                                                                                             
+       885 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        600                                                                                                                             
+       919 Fresh frozen plasma    AVAILABLE  01-MAR-07 01-MAR-06        634                                                                                                                             
+        46 Fresh frozen plasma    AVAILABLE  02-MAR-07 02-MAR-06          9                                                                                                                             
+       320 Fresh frozen plasma    AVAILABLE  02-MAR-07 02-MAR-06        100                                                                                                                             
+
+10 rows selected.
+
+===== View: vw_stock_summary
+
+COMPO COMPONENT_NAME         STATUS          UNITS NEXT_EXPI LAST_EXPI                                                                                                                                  
+----- ---------------------- ---------- ---------- --------- ---------                                                                                                                                  
+FFP   Fresh frozen plasma    AVAILABLE         928 01-MAR-07 29-FEB-08                                                                                                                                  
+PLT   Platelets              AVAILABLE           5 06-MAR-07 06-MAR-07                                                                                                                                  
+RBC   Red blood cells        AVAILABLE           8 15-MAR-07 12-APR-07                                                                                                                                  
+RBC   Red blood cells        ISSUED              6 15-MAR-07 15-MAR-07                                                                                                                                  
+
+===== View: vw_donor_summary (first 5 donors)
+
+  DONOR_ID SOURCE_ROW_NO  DONATIONS   TOTAL_CC FIRST_DON LAST_DONA                                                                                                                                      
+---------- ------------- ---------- ---------- --------- ---------                                                                                                                                      
+         1             1         50      12500 01-JAN-99 01-JAN-07                                                                                                                                      
+         2             2         13       3250 01-NOV-04 01-MAR-07                                                                                                                                      
+         3             3         16       4000 01-APR-04 01-FEB-07                                                                                                                                      
+         4             4         20       5000 01-JUN-03 01-JAN-07                                                                                                                                      
+         5             5         24       6000 01-OCT-00 01-FEB-07                                                                                                                                      
+
+===== View: vw_available_units (count per component)
+
+COMPO AVAILABLE_UNITS                                                                                                                                                                                   
+----- ---------------                                                                                                                                                                                   
+FFP               928                                                                                                                                                                                   
+PLT                 5                                                                                                                                                                                   
+RBC                 8                                                                                                                                                                                   
+
+===== View: vw_recall_report (outcome counts)
+
+CAMPAIGN_NAME                                                                                        OUTCOME          DONORS                                                                            
+---------------------------------------------------------------------------------------------------- ------------ ----------                                                                            
+March 2007 recall                                                                                    DONATED             178                                                                            
+March 2007 recall                                                                                    NOT_DONATED         570                                                                            
+

@@ -96,9 +96,13 @@ docs/research/       research log and sources
 docs/proposal/       2-page proposal (.docx)
 docs/presentation/   Phase 0 slides
 docs/business_process/  Phase I diagram and explanation (PDF)
-docs/design/         Phase II normalization, ERD and data dictionary
+docs/design/         Phase II-IV normalization, ERD (+ source) and data dictionary
 database/setup/      Phase III PDB, user, tablespace and archive log scripts
-screenshots/         Phase III evidence (script output and SQL Developer)
+database/ddl/        Phase IV tables, constraints, indexes, views
+database/dml/        Phase IV staging load (SQL*Loader), cleaning, table load
+database/tests/      Phase IV constraint, cascade and validation tests
+queries/             Phase IV test queries and execution plan
+screenshots/         Phase III evidence; screenshots/phase4/ Phase IV results
 data/raw/            raw dataset exactly as downloaded
 data/dataset_card.md source, licence, size and quality report
 ```
@@ -150,6 +154,29 @@ Scripts in [database/setup/](database/setup/), run in order from the repository 
 Evidence in [screenshots/](screenshots/):
 - spooled output of every script, with date and time (`01_…` to `05_…_output.txt`)
 - SQL Developer screenshots showing the connection as `brian_admin` to the PDB (06), the user's default and temporary tablespaces (07), and the tablespaces with their sizes (08)
+
+## Phase IV - Tables, Data Loading and Validation
+
+12 tables in 3NF, built in `bloodtrack_data` with indexes in `bloodtrack_idx`, loaded from the real UCI file.
+
+| Item | Result |
+|---|---|
+| Constraints | 99 table constraints (12 PK, 10 FK, 10 UQ, 67 CHECK / named NOT NULL), all ENABLED and VALIDATED, none system-named; plus a CHECK OPTION and a READ ONLY view constraint |
+| Delete rules | 4 ON DELETE CASCADE, 1 ON DELETE SET NULL, 5 NO ACTION, each justified and demonstrated |
+| Indexes | Every FK indexed, 2 composite, 1 unique function-based; FEFO plan goes from full scan + sort to index range scan |
+| Views | 2 reporting, 2 summary (GROUP BY), 1 WITH CHECK OPTION, 1 WITH READ ONLY |
+| Staging | SQL*Loader into an all-text staging table: 748 rows loaded, 0 rejected |
+| Cleaning | 10 logged steps (e.g. 1,496 trailing spaces trimmed, 0 conversion failures, 215 identical rows kept, 34 same-month donors flagged) |
+| Loaded | 748 donors, 4,125 donations (= sum of Frequency), 748 recall outcomes, 947 blood units, 28 expiry alerts; sample hospitals and issues for testing |
+| Validation | Row counts match, 0 orphans, raw Frequency / Monetary / Recency / Time rebuilt with 0 mismatches |
+
+- **Design:** [docs/design/erd.png](docs/design/erd.png) (source [erd.mmd](docs/design/erd.mmd), generated from the Oracle data dictionary) and [docs/design/data_dictionary.md](docs/design/data_dictionary.md) (types, reasons, delete-rule and FK decision tables, indexes, views)
+- **Build:** [database/ddl/](database/ddl/) `01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, `04_views.sql`
+- **Load:** [database/dml/](database/dml/) `05_staging_load.sql` (+ `transfusion.ctl`), `06_clean.sql`, `07_load_tables.sql`
+- **Tests:** [database/tests/](database/tests/) `08_constraint_tests.sql`, `09_cascade_tests.sql`, `10_validation.sql`; [queries/](queries/) `test_queries.sql`, `execution_plan.sql`
+- **Results:** [screenshots/phase4/](screenshots/phase4/), the spooled output of every script, each starting with the PDB name, user and time
+
+Run order (as `brian_admin`, from the repository root): `01` → `10`, then the two files in `queries/`.
 
 ## References
 

@@ -201,7 +201,16 @@ Run order (as `brian_admin`, from the repository root): `01` → `10`, then the 
 - **Audit queries:** [queries/phase6_audit_queries.sql](queries/phase6_audit_queries.sql)
 - **Trace:** [trace/trace_transactions.sql](trace/trace_transactions.sql), [trace/t1_row_by_row_tkprof.txt](trace/t1_row_by_row_tkprof.txt), [trace/t2_set_based_tkprof.txt](trace/t2_set_based_tkprof.txt)
 - **Report:** [docs/phase6_report.pdf](docs/phase6_report.pdf), with answers to the 8 questions, evidence and feedback
-- **Evidence:** [screenshots/phase6/](screenshots/phase6/), the spooled output of every script and test (`*_output.txt`), plus one screenshot per required test (`phase6_01` to `phase6_10_*.png`), each showing the PDB name and run time
+- **Evidence:** [screenshots/phase6/](screenshots/phase6/):
+  - SQL Developer screenshots of the test runs, connected to `wed_27267_brian_bloodtrack_db`:
+    - `phase6_01` weekday DML denied
+    - `phase6_02` compound trigger (multi-row update allowed, expired unit blocked)
+    - `phase6_03` holiday test (upcoming holidays)
+    - `phase6_04` audit log of every attempt
+    - `phase6_05` user without privileges blocked
+    - `phase6_06` SQL injection on the unsafe demo
+    - `phase6_07` SQL injection rejected by the safe function
+  - the spooled output of every script and test (`*_output.txt`), each starting with the PDB name, user and time
 
 Run order (as `brian_admin`, from the repository root): `plsql/triggers/01` → `04`, `plsql/security/01` → `02`, then the two test files, `trace/trace_transactions.sql` and `queries/phase6_audit_queries.sql`. Re-running Phase IV `01_create_tables.sql` drops the tables and their triggers; run Phase VI again afterwards.
 

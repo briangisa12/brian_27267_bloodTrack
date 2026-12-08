@@ -1,0 +1,67 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:56:13                                                    
+                                                                                                                                                                                                        
+
+===== T1: row-by-row, 50 procedure calls
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+Session altered.
+
+
+TRC                                                                                                                                                                                                     
+------------------------------------------------------------------------------------------                                                                                                              
+C:\APP\ORACLE\diag\rdbms\free\free\trace\free_ora_26528_T1_ROW_BY_ROW.trc                                                                                                                               
+
+
+===== T2: set-based, one UPDATE for the same 50 rows
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+
+50 rows updated.
+
+
+Rollback complete.
+
+
+Session altered.
+
+
+TRC                                                                                                                                                                                                     
+------------------------------------------------------------------------------------------                                                                                                              
+C:\APP\ORACLE\diag\rdbms\free\free\trace\free_ora_24728_T2_SET_BASED.trc                                                                                                                                
+
+
+===== Audit rows written by the two transactions (T1 = 50, T2 = 1)
+
+PERFORMED_BY                                                                                                                     TABLE_NAME    OPERATION  OUTCOME      ATTEMPTS                         
+-------------------------------------------------------------------------------------------------------------------------------- ------------- ---------- ---------- ----------                         
+BRIAN_CLERK                                                                                                                      DONOR_RECALLS UPDATE     ALLOWED             2                         
+BRIAN_CLERK                                                                                                                      DONOR_RECALLS UPDATE     DENIED              2                         
+BRIAN_ADMIN                                                                                                                      DONOR_RECALLS UPDATE     ALLOWED            51                         
+

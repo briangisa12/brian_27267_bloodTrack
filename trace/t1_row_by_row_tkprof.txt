@@ -1,0 +1,312 @@
+
+TKPROF: Release 23.0.0.0.0 - Development on Tue Dec 8 14:56:13 2026
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\ORACLE\diag\rdbms\free\free\trace\free_ora_26528_T1_ROW_BY_ROW.trc
+Trace file version:
+   Version 23.26.3.0.0
+   Build label:    RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: amrnu6cxgc6j7 Plan Hash: 285981261
+
+UPDATE DONOR_RECALLS SET OUTCOME = :B2 , CONTACTED_ON = SYSDATE 
+WHERE
+ RECALL_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     50      0.02       0.01          2        100         55          50
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       51      0.02       0.01          2        100         55          50
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  DONOR_RECALLS (cr=2 pr=0 pw=0 time=63 us starts=1 direct read=0 direct write=0)
+         1          1          1   INDEX UNIQUE SCAN PK_DONOR_RECALLS (cr=2 pr=0 pw=0 time=12 us starts=1 direct read=0 direct write=0 cost=1 size=17 card=1)(object id 73179)
+
+********************************************************************************
+
+SQL ID: 7nak2c0t2qrdq Plan Hash: 2561818026
+
+INSERT INTO AUDIT_LOG (TABLE_NAME, OPERATION, RECORD_ID, PERFORMED_BY, 
+  PERFORMED_AT, OUTCOME, MESSAGE) 
+VALUES
+ (UPPER(:B5 ), UPPER(:B4 ), SUBSTR(:B3 , 1, 40), SYS_CONTEXT('USERENV', 
+  'SESSION_USER'), SYSTIMESTAMP, :B2 , SUBSTR(:B1 || ' [host=' || 
+  SYS_CONTEXT('USERENV','HOST') || ', os_user=' || SYS_CONTEXT('USERENV',
+  'OS_USER') || ']', 1, 4000))
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     50      0.00       0.00          0          1        360          50
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       51      0.00       0.00          0          1        360          50
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=1 pr=0 pw=0 time=137 us starts=1 direct read=0 direct write=0)
+         1          1          1   SEQUENCE  ISEQ$$_73157 (cr=0 pr=0 pw=0 time=13 us starts=1 direct read=0 direct write=0)
+
+********************************************************************************
+
+SQL ID: ascmyghmtaq2y Plan Hash: 0
+
+BEGIN
+  FOR r IN (SELECT recall_id FROM donor_recalls WHERE recall_id <= 50 ORDER BY recall_id) LOOP
+    pr_update_recall_outcome(r.recall_id, 'DECLINED');
+  END LOOP;
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135  
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     50      0.00       0.00          0          0         50           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       51      0.00       0.00          0          0         50           0
+
+Misses in library cache during parse: 0
+Parsing user id: 135     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: 19tgx3w3kc165 Plan Hash: 2025603217
+
+SELECT MAX(SIMULATED_DATE) 
+FROM
+ TEST_CLOCK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          2          0           0
+Execute     50      0.00       0.00          0          0          0           0
+Fetch       50      0.00       0.00          0        350          0          50
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      101      0.00       0.00          0        352          0          50
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=7 pr=0 pw=0 time=66 us starts=1 direct read=0 direct write=0)
+         0          0          0   TABLE ACCESS FULL TEST_CLOCK (cr=7 pr=0 pw=0 time=57 us starts=1 direct read=0 direct write=0 cost=3 size=9 card=1)
+
+********************************************************************************
+
+SQL ID: 46z03htuk4fdj Plan Hash: 97323953
+
+SELECT COUNT(*) 
+FROM
+ DONOR_RECALLS WHERE RECALL_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     50      0.00       0.00          0          1          0           0
+Fetch       50      0.00       0.00          0        100          0          50
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      101      0.00       0.00          0        101          0          50
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=17 us starts=1 direct read=0 direct write=0)
+         1          1          1   INDEX UNIQUE SCAN PK_DONOR_RECALLS (cr=2 pr=0 pw=0 time=10 us starts=1 direct read=0 direct write=0 cost=1 size=4 card=1)(object id 73179)
+
+********************************************************************************
+
+SQL ID: 0ncpd061ggvfg Plan Hash: 0
+
+ALTER SESSION SET sql_trace = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 135  
+********************************************************************************
+
+SQL ID: 8myg42h9gdgy1 Plan Hash: 2025603217
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") 
+FROM
+ (SELECT /*+ NO_PARALLEL("TEST_CLOCK") FULL("TEST_CLOCK") 
+  NO_PARALLEL_INDEX("TEST_CLOCK") */ :"SYS_B_2" AS C1, :"SYS_B_3" AS C2 FROM 
+  "BRIAN_ADMIN"."TEST_CLOCK" "TEST_CLOCK") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 3)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  3bfb0tx67ft3b8uwkwbuyq5bcw (cr=0 pr=0 pw=0 time=15 us starts=1 direct read=0 direct write=0)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0)
+         0          0          0    TABLE ACCESS FULL TEST_CLOCK (cr=0 pr=0 pw=0 time=0 us starts=0 direct read=0 direct write=0 cost=2 size=0 card=82)
+
+********************************************************************************
+
+SQL ID: 9418bs2bhrsg5 Plan Hash: 994203303
+
+SELECT RECALL_ID 
+FROM
+ DONOR_RECALLS WHERE RECALL_ID <= 50 ORDER BY RECALL_ID
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          1          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0          50
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0          50
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 135     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        50         50         50  INDEX RANGE SCAN PK_DONOR_RECALLS (cr=2 pr=0 pw=0 time=19 us starts=1 direct read=0 direct write=0 cost=2 size=200 card=50)(object id 73179)
+
+********************************************************************************
+
+SQL ID: 8sst43uk9rk8q Plan Hash: 0
+
+ROLLBACK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1        102           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1        102           0
+
+Misses in library cache during parse: 0
+Parsing user id: 135  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          1        102           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.01          0          1        102           1
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       16      0.00       0.00          0          3          0           0
+Execute    269      0.05       0.04          2        104        469         102
+Fetch      117      0.00       0.00          0        490          0         164
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      402      0.05       0.05          2        597        469         266
+
+Misses in library cache during parse: 12
+Misses in library cache during execute: 10
+
+   10  user  SQL statements in session.
+    8  internal SQL statements in session.
+   18  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\ORACLE\diag\rdbms\free\free\trace\free_ora_26528_T1_ROW_BY_ROW.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+      10  user  SQL statements in trace file.
+       8  internal SQL statements in trace file.
+      18  SQL statements in trace file.
+      16  unique SQL statements in trace file.
+     867  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

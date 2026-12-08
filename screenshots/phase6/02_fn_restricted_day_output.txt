@@ -1,0 +1,28 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:54:43                                                    
+                                                                                                                                                                                                        
+
+
+Function created.
+
+
+Procedure created.
+
+No errors.
+
+CHECKED_DA DAY          RESULT                                                                                                                                                                          
+---------- ------------ --------------------------------                                                                                                                                                
+2026-12-08 TUE          WEEKDAY (TUESDAY)                                                                                                                                                               
+2026-12-12 SAT          ALLOWED                                                                                                                                                                         
+2026-12-25 FRI          PUBLIC HOLIDAY (Christmas Day)                                                                                                                                                  
+2026-12-26 SAT          PUBLIC HOLIDAY (Boxing Day)                                                                                                                                                     
+2027-01-01 FRI          PUBLIC HOLIDAY (New Year's Day)                                                                                                                                                 
+2027-05-01 SAT          PUBLIC HOLIDAY (Labour Day)                                                                                                                                                     
+
+6 rows selected.
+

@@ -1,0 +1,182 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:55:29                                                    
+                                                                                                                                                                                                        
+
+======================================================================
+TEST 7  A user without the required privileges is blocked
+======================================================================
+
+SESSION_USER                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BRIAN_AUDITOR                                                                                                                                                                                           
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+                                                                                                                                                                                                        
+
+Auditor can read the reports:
+
+COMPO STATUS          UNITS                                                                                                                                                                             
+----- ---------- ----------                                                                                                                                                                             
+FFP   AVAILABLE         928                                                                                                                                                                             
+PLT   AVAILABLE           5                                                                                                                                                                             
+RBC   AVAILABLE           8                                                                                                                                                                             
+RBC   ISSUED              6                                                                                                                                                                             
+
+Auditor tries to change data (expect ORA-41900 / ORA-01031 / ORA-00942):
+INSERT INTO brian_admin.donors (status) VALUES ('ACTIVE')
+                        *
+ERROR at line 1:
+ORA-00942: table or view "BRIAN_ADMIN"."DONORS" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+UPDATE brian_admin.vw_recall_report SET outcome = 'DECLINED' WHERE donor_id = 1
+                   *
+ERROR at line 1:
+ORA-41900: missing UPDATE privilege on "BRIAN_ADMIN"."VW_RECALL_REPORT" 
+Help: https://docs.oracle.com/error-help/db/ora-41900/ 
+
+
+DELETE FROM brian_admin.audit_log
+                        *
+ERROR at line 1:
+ORA-41900: missing DELETE privilege on "BRIAN_ADMIN"."AUDIT_LOG" 
+Help: https://docs.oracle.com/error-help/db/ora-41900/ 
+
+
+
+SESSION_USER                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+BRIAN_CLERK                                                                                                                                                                                             
+
+Employee tries to erase the audit trail, add a holiday, or move the test clock (expect errors):
+DELETE FROM brian_admin.audit_log
+                        *
+ERROR at line 1:
+ORA-00942: table or view "BRIAN_ADMIN"."AUDIT_LOG" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+INSERT INTO brian_admin.holidays VALUES (DATE '2026-12-14', 'Fake day off')
+                        *
+ERROR at line 1:
+ORA-00942: table or view "BRIAN_ADMIN"."HOLIDAYS" does not exist 
+Help: https://docs.oracle.com/error-help/db/ora-00942/ 
+
+
+BEGIN brian_admin.pr_set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7: 
+PLS-00201: identifier 'BRIAN_ADMIN.PR_SET_TEST_DATE' must be declared 
+ORA-06550: line 1, column 7: 
+PL/SQL: Statement ignored 
+Help: https://docs.oracle.com/error-help/db/ora-06550/ 
+
+
+======================================================================
+TEST 8  SQL injection
+======================================================================
+8a. What an UNSAFE version (string concatenation) would run - built for the demo only, then dropped:
+
+Function created.
+
+
+ROWS_FOR_NORMAL_INPUT                                                                                                                                                                                   
+---------------------                                                                                                                                                                                   
+                    0                                                                                                                                                                                   
+
+
+ROWS_FOR_INJECTED_INPUT                                                                                                                                                                                 
+-----------------------                                                                                                                                                                                 
+                     22                                                                                                                                                                                 
+
+^ The injected input turned the filter into OR 1=1 and returned EVERY audit row.
+
+Function dropped.
+
+8b. The real function fn_search_audit (bind variables + DBMS_ASSERT), run by the auditor:
+Normal search for BRIAN_CLERK, denied attempts only:
+
+PL/SQL procedure successfully completed.
+
+
+  AUDIT_ID PERFORMED_BY                                                                                                                     TABLE_NAME                     OPERATION  OUTCOME           
+---------- -------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ---------- ----------        
+PERFORMED_AT                                                                                                                                                                                            
+-------------------                                                                                                                                                                                     
+         1 BRIAN_CLERK                                                                                                                      DONORS                         INSERT     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+         2 BRIAN_CLERK                                                                                                                      DONORS                         UPDATE     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+         3 BRIAN_CLERK                                                                                                                      EXPIRY_ALERTS                  DELETE     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+         4 BRIAN_CLERK                                                                                                                      BLOOD_UNITS                    UPDATE     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+         8 BRIAN_CLERK                                                                                                                      BLOOD_UNITS                    UPDATE     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+         9 BRIAN_CLERK                                                                                                                      DONORS                         INSERT     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        10 BRIAN_CLERK                                                                                                                      DONOR_RECALLS                  UPDATE     DENIED            
+2026-12-08 14:54:45                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        12 BRIAN_CLERK                                                                                                                      DONORS                         INSERT     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        13 BRIAN_CLERK                                                                                                                      DONORS                         UPDATE     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        14 BRIAN_CLERK                                                                                                                      EXPIRY_ALERTS                  DELETE     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        15 BRIAN_CLERK                                                                                                                      BLOOD_UNITS                    UPDATE     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        19 BRIAN_CLERK                                                                                                                      BLOOD_UNITS                    UPDATE     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        20 BRIAN_CLERK                                                                                                                      DONORS                         INSERT     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+        21 BRIAN_CLERK                                                                                                                      DONOR_RECALLS                  UPDATE     DENIED            
+2026-12-08 14:55:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+14 rows selected.
+
+Same injection in the user name: treated as a plain value, returns no rows:
+
+PL/SQL procedure successfully completed.
+
+
+no rows selected
+
+Injection through the sort column: rejected before any SQL runs (expect ORA-20110):
+BEGIN :rc := brian_admin.fn_search_audit('BRIAN_CLERK', NULL, 'audit_id; DROP TABLE donors'); END;
+
+*
+ERROR at line 1:
+ORA-20110: Invalid sort column: audit_id; DROP TABLE donors 
+ORA-06512: at "BRIAN_ADMIN.FN_SEARCH_AUDIT", line 10 
+ORA-06512: at line 1 
+
+
+Table DONORS still exists:
+
+DONORS_ROWS                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+          1                                                                                                                                                                                             
+

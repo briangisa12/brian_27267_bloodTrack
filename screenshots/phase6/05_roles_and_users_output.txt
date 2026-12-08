@@ -1,0 +1,140 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:55:28                                                    
+                                                                                                                                                                                                        
+
+
+PL/SQL procedure successfully completed.
+
+
+Role created.
+
+
+Role created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTEE              TABLE_NAME                   PRIVILEGES                                                                                                                                            
+-------------------- ---------------------------- ----------------------------------------                                                                                                              
+BLOODTRACK_AUDITOR   AUDIT_LOG                    SELECT                                                                                                                                                
+BLOODTRACK_AUDITOR   VW_DONATION_HISTORY          SELECT                                                                                                                                                
+BLOODTRACK_AUDITOR   VW_RECALL_REPORT             SELECT                                                                                                                                                
+BLOODTRACK_AUDITOR   VW_STOCK_SUMMARY             SELECT                                                                                                                                                
+BLOODTRACK_AUDITOR   VW_UPCOMING_HOLIDAYS         SELECT                                                                                                                                                
+BLOODTRACK_EMPLOYEE  BLOOD_UNITS                  DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+BLOODTRACK_EMPLOYEE  COMPONENT_TYPES              SELECT                                                                                                                                                
+BLOODTRACK_EMPLOYEE  DONATIONS                    DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+BLOODTRACK_EMPLOYEE  DONATION_SITES               SELECT                                                                                                                                                
+BLOODTRACK_EMPLOYEE  DONORS                       DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+BLOODTRACK_EMPLOYEE  DONOR_RECALLS                DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+
+GRANTEE              TABLE_NAME                   PRIVILEGES                                                                                                                                            
+-------------------- ---------------------------- ----------------------------------------                                                                                                              
+BLOODTRACK_EMPLOYEE  EXPIRY_ALERTS                DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+BLOODTRACK_EMPLOYEE  FN_AVAILABLE_STOCK           EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  FN_EFFECTIVE_DATE            EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  FN_IS_DONOR_ELIGIBLE         EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  FN_RESTRICTED_DAY            EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  HOSPITALS                    SELECT                                                                                                                                                
+BLOODTRACK_EMPLOYEE  PKG_BLOOD_UNIT_MANAGEMENT    EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  PR_UPDATE_RECALL_OUTCOME     EXECUTE                                                                                                                                               
+BLOODTRACK_EMPLOYEE  RECALL_CAMPAIGNS             INSERT, SELECT, UPDATE                                                                                                                                
+BLOODTRACK_EMPLOYEE  UNIT_ISSUES                  DELETE, INSERT, SELECT, UPDATE                                                                                                                        
+BLOODTRACK_EMPLOYEE  VW_AVAILABLE_UNITS           SELECT                                                                                                                                                
+
+GRANTEE              TABLE_NAME                   PRIVILEGES                                                                                                                                            
+-------------------- ---------------------------- ----------------------------------------                                                                                                              
+BLOODTRACK_EMPLOYEE  VW_UPCOMING_HOLIDAYS         SELECT                                                                                                                                                
+
+23 rows selected.
+
+
+GRANTEE              GRANTED_ROLE                                                                                                                                                                       
+-------------------- --------------------------------------------------------------------------------------------------------------------------------                                                   
+BRIAN_AUDITOR        BLOODTRACK_AUDITOR                                                                                                                                                                 
+BRIAN_CLERK          BLOODTRACK_EMPLOYEE                                                                                                                                                                
+

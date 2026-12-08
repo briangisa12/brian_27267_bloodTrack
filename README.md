@@ -101,8 +101,10 @@ database/setup/      Phase III PDB, user, tablespace and archive log scripts
 database/ddl/        Phase IV tables, constraints, indexes, views
 database/dml/        Phase IV staging load (SQL*Loader), cleaning, table load
 database/tests/      Phase IV constraint, cascade and validation tests
-queries/             Phase IV test queries and execution plan
-screenshots/         Phase III evidence; screenshots/phase4/ Phase IV results
+queries/             Phase IV test queries and execution plan; Phase VI audit queries
+plsql/               Phase V PL/SQL; plsql/triggers/ and plsql/security/ Phase VI
+trace/               Phase VI SQL Trace script and TKPROF outputs
+screenshots/         Phase III evidence; screenshots/phase4/ and phase6/ results
 data/raw/            raw dataset exactly as downloaded
 data/dataset_card.md source, licence, size and quality report
 ```
@@ -177,6 +179,31 @@ Evidence in [screenshots/](screenshots/):
 - **Results:** [screenshots/phase4/](screenshots/phase4/), the spooled output of every script, each starting with the PDB name, user and time
 
 Run order (as `brian_admin`, from the repository root): `01` → `10`, then the two files in `queries/`.
+
+## Phase VI - Advanced Programming and Auditing
+
+**Rule:** employees cannot INSERT, UPDATE or DELETE on weekdays (Monday–Friday) or on public holidays of the upcoming month (HOLIDAYS table). Every attempt, allowed or denied, is written to `AUDIT_LOG` with the user, date and time, table, operation, result and message.
+
+| Item | How |
+|---|---|
+| Rule function | `fn_restricted_day(p_date)`: WEEKDAY, PUBLIC HOLIDAY (holidays from the date up to the same day next month) or NULL |
+| Enforcement | `pr_check_dml_rule`: clear messages ORA-20100 (weekday) and ORA-20101 (holiday) |
+| Simple triggers | 9 statement-level triggers, one per protected table |
+| Compound trigger | `trg_blood_units_compound`: rule once per statement, blocks issuing an expired unit (ORA-20102), one audit row per statement with row count and unit ids |
+| Denied attempts kept | `pr_log_audit` runs as an autonomous transaction, so the audit row survives the rollback |
+| Testing on a weekday | Owner-only `test_clock` / `pr_set_test_date` simulates a date; the rule reads `fn_effective_date` |
+| Access control | Roles `BLOODTRACK_EMPLOYEE` (user `brian_clerk`) and `BLOODTRACK_AUDITOR` (user `brian_auditor`); the schema owner `brian_admin` runs jobs and maintenance, is not restricted, and is still audited |
+| SQL injection | `fn_search_audit`: bind variables for typed values, allow-list + `DBMS_ASSERT` for the sort column; injection test included |
+| SQL Trace / TKPROF | 50 recall updates row by row (269 executes) vs one set-based UPDATE (6 executes) |
+
+- **Code:** [plsql/triggers/](plsql/triggers/) `01_audit_and_clock.sql`, `02_fn_restricted_day.sql`, `03_simple_triggers.sql`, `04_compound_trigger.sql`; [plsql/security/](plsql/security/) `01_roles_and_users.sql`, `02_safe_audit_search.sql`
+- **Tests:** [plsql/tests/phase6_rule_tests.sql](plsql/tests/phase6_rule_tests.sql), [plsql/tests/phase6_security_tests.sql](plsql/tests/phase6_security_tests.sql)
+- **Audit queries:** [queries/phase6_audit_queries.sql](queries/phase6_audit_queries.sql)
+- **Trace:** [trace/trace_transactions.sql](trace/trace_transactions.sql), [trace/t1_row_by_row_tkprof.txt](trace/t1_row_by_row_tkprof.txt), [trace/t2_set_based_tkprof.txt](trace/t2_set_based_tkprof.txt)
+- **Report:** [docs/phase6_report.pdf](docs/phase6_report.pdf), with answers to the 8 questions, evidence and feedback
+- **Evidence:** [screenshots/phase6/](screenshots/phase6/), the spooled output of every script and test (`*_output.txt`), plus one screenshot per required test (`phase6_01` to `phase6_10_*.png`), each showing the PDB name and run time
+
+Run order (as `brian_admin`, from the repository root): `plsql/triggers/01` → `04`, `plsql/security/01` → `02`, then the two test files, `trace/trace_transactions.sql` and `queries/phase6_audit_queries.sql`. Re-running Phase IV `01_create_tables.sql` drops the tables and their triggers; run Phase VI again afterwards.
 
 ## References
 

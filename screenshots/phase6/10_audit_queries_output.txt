@@ -1,0 +1,101 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:56:59                                                    
+                                                                                                                                                                                                        
+
+===== 1. Attempts per user and outcome
+
+PERFORMED_BY   OUTCOME      ATTEMPTS                                                                                                                                                                    
+-------------- ---------- ----------                                                                                                                                                                    
+BRIAN_ADMIN    ALLOWED            53                                                                                                                                                                    
+BRIAN_CLERK    ALLOWED             6                                                                                                                                                                    
+BRIAN_CLERK    DENIED             14                                                                                                                                                                    
+
+===== 2. Denied attempts per table and operation
+
+TABLE_NAME       OPERATION      DENIED                                                                                                                                                                  
+---------------- ---------- ----------                                                                                                                                                                  
+BLOOD_UNITS      UPDATE              4                                                                                                                                                                  
+DONORS           INSERT              4                                                                                                                                                                  
+DONORS           UPDATE              2                                                                                                                                                                  
+DONOR_RECALLS    UPDATE              2                                                                                                                                                                  
+EXPIRY_ALERTS    DELETE              2                                                                                                                                                                  
+
+===== 3. Denied attempts per reason (weekday, holiday, expired unit)
+
+REASON                 DENIED                                                                                                                                                                           
+------------------ ----------                                                                                                                                                                           
+Weekday                    10                                                                                                                                                                           
+Public holiday              2                                                                                                                                                                           
+Expired unit issue          2                                                                                                                                                                           
+
+===== 4. Last 15 attempts with their message
+
+  AUDIT_ID PERFORMED_BY   TABLE_NAME       OPERATION  OUTCOME    PERFORMED_AT        MESSAGE                                                                                                            
+---------- -------------- ---------------- ---------- ---------- ------------------- ----------------------------------------------------------------------------------------------------               
+        73 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        72 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        71 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        70 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        69 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        68 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        67 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        66 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        65 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        64 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        63 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        62 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        61 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        60 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+        59 BRIAN_ADMIN    DONOR_RECALLS    UPDATE     ALLOWED    2026-12-08 14:56:13 Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                  
+                                                                                     Bryan]                                                                                                             
+                                                                                                                                                                                                        
+
+15 rows selected.
+
+===== 5. Attempts per day (activity trend)
+
+DAY                        ALLOWED     DENIED                                                                                                                                                           
+----------------------- ---------- ----------                                                                                                                                                           
+2026-12-08 TUE                  59         14                                                                                                                                                           
+
+===== 6. Holidays of the upcoming month (what the rule will block next)
+
+HOLIDAY_D HOLIDAY_NAME                                                 DAY_NAME                                                                                                                         
+--------- ------------------------------------------------------------ ------------------------------------                                                                                             
+25-DEC-26 Christmas Day                                                FRIDAY                                                                                                                           
+26-DEC-26 Boxing Day                                                   SATURDAY                                                                                                                         
+01-JAN-27 New Year's Day                                               FRIDAY                                                                                                                           
+

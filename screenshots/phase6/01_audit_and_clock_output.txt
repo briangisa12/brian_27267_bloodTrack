@@ -1,0 +1,36 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:53:25                                                    
+                                                                                                                                                                                                        
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Procedure created.
+
+
+Function created.
+
+
+Procedure created.
+
+
+View created.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+FN_EFFECTIVE_DATE                                                                                                                FUNCTION                VALID                                          
+PR_LOG_AUDIT                                                                                                                     PROCEDURE               VALID                                          
+PR_SET_TEST_DATE                                                                                                                 PROCEDURE               VALID                                          
+TEST_CLOCK                                                                                                                       TABLE                   VALID                                          
+VW_UPCOMING_HOLIDAYS                                                                                                             VIEW                    VALID                                          
+

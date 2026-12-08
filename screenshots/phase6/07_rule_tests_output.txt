@@ -1,0 +1,259 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           REAL_TIME                                                              
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------                                       
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 14:55:29 TUE                                                
+                                                                                                                                                                                                        
+
+
+  START_ID                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+        11                                                                                                                                                                                              
+
+======================================================================
+TEST 1  Weekday (Tuesday 2026-12-08): INSERT, UPDATE and DELETE are DENIED
+======================================================================
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+SESSION_USER                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+RULE_TODAY                                                                                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BRIAN_CLERK                                                                                                                                                                                             
+WEEKDAY (TUESDAY)                                                                                                                                                                                       
+                                                                                                                                                                                                        
+
+INSERT INTO donors (status) VALUES ('ACTIVE')
+            *
+ERROR at line 1:
+ORA-20100: ACCESS DENIED: INSERT on DONORS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data only on weekends that are not public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_DONORS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_DONORS_DML_RULE' 
+
+
+UPDATE donors SET deferral_reason = 'test' WHERE donor_id = 1
+       *
+ERROR at line 1:
+ORA-20100: ACCESS DENIED: UPDATE on DONORS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data only on weekends that are not public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_DONORS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_DONORS_DML_RULE' 
+
+
+DELETE FROM expiry_alerts WHERE alert_id = 1
+            *
+ERROR at line 1:
+ORA-20100: ACCESS DENIED: DELETE on EXPIRY_ALERTS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data only on weekends that are not public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_EXPIRY_ALERTS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_EXPIRY_ALERTS_DML_RULE' 
+
+
+UPDATE blood_units SET status = 'DISCARDED' WHERE unit_id = 1
+       *
+ERROR at line 1:
+ORA-20100: ACCESS DENIED: UPDATE on BLOOD_UNITS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data only on weekends that are not public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_BLOOD_UNITS_COMPOUND", line 13 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_BLOOD_UNITS_COMPOUND' 
+
+
+
+Rollback complete.
+
+======================================================================
+TEST 2  Weekend (Saturday 2026-12-12): INSERT is ALLOWED
+======================================================================
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+SESSION_USER                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+RULE_TODAY                                                                                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BRIAN_CLERK                                                                                                                                                                                             
+ALLOWED                                                                                                                                                                                                 
+                                                                                                                                                                                                        
+
+
+1 row created.
+
+
+  DONOR_ID STATUS                                                                                                                                                                                       
+---------- ----------                                                                                                                                                                                   
+       750 ACTIVE                                                                                                                                                                                       
+
+
+1 row updated.
+
+
+Rollback complete.
+
+======================================================================
+TEST 3  Compound trigger on a weekend: multi-row UPDATE allowed and
+logged ONCE with the row count; issuing an EXPIRED unit is blocked
+======================================================================
+
+3 rows updated.
+
+
+Rollback complete.
+
+UPDATE blood_units SET status = 'ISSUED'
+       *
+ERROR at line 1:
+ORA-20102: UNIT EXPIRED: blood unit 1 expired on 2007-03-09 and cannot be issued. 
+ORA-06512: at "BRIAN_ADMIN.TRG_BLOOD_UNITS_COMPOUND", line 23 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_BLOOD_UNITS_COMPOUND' 
+
+
+
+Rollback complete.
+
+======================================================================
+TEST 4  Public holiday on a weekend (Saturday 2026-12-26, Boxing Day): INSERT is DENIED
+======================================================================
+
+PL/SQL procedure successfully completed.
+
+
+HOLIDAY_D HOLIDAY_NAME                                                 DAY_NAME                                                                                                                         
+--------- ------------------------------------------------------------ ------------------------------------                                                                                             
+26-DEC-26 Boxing Day                                                   SATURDAY                                                                                                                         
+01-JAN-27 New Year's Day                                               FRIDAY                                                                                                                           
+
+
+Session altered.
+
+
+SESSION_USER                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+RULE_TODAY                                                                                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+BRIAN_CLERK                                                                                                                                                                                             
+PUBLIC HOLIDAY (Boxing Day)                                                                                                                                                                             
+                                                                                                                                                                                                        
+
+INSERT INTO donors (status) VALUES ('ACTIVE')
+*
+ERROR at line 1:
+ORA-20101: ACCESS DENIED: INSERT on DONORS is not allowed on 2026-12-26, a PUBLIC HOLIDAY (Boxing Day). Employees may change data only on weekends that are not public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_DONORS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_DONORS_DML_RULE' 
+
+
+
+Rollback complete.
+
+======================================================================
+TEST 5  The rule also applies through Phase V procedures (weekday)
+======================================================================
+
+PL/SQL procedure successfully completed.
+
+BEGIN brian_admin.pr_update_recall_outcome(1, 'DECLINED'); END;
+
+*
+ERROR at line 1:
+ORA-20019: Error updating recall outcome: ORA-20100: ACCESS DENIED: UPDATE on DONOR_RECALLS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data only on weekends that are not 
+public holidays. 
+ORA-06512: at "BRIAN_ADMIN.PR_CHECK_DML_RULE", line 24 
+ORA-06512: at "BRIAN_ADMIN.TRG_DONOR_RECALLS_DML_RULE", line 2 
+ORA-04088: error during execution of trigger 'BRIAN_ADMIN.TRG_DONOR_RECALLS_DML_RULE' 
+ORA-06512: at "BRIAN_ADMIN.PR_UPDATE_RECALL_OUTCOME", line 60 
+ORA-06512: at line 1 
+
+
+
+Rollback complete.
+
+======================================================================
+TEST 6  Schema owner (system jobs, maintenance) on a weekday: allowed and logged
+======================================================================
+
+1 row updated.
+
+
+Rollback complete.
+
+======================================================================
+Back to the real date
+======================================================================
+
+PL/SQL procedure successfully completed.
+
+
+EFFECTIVE_DATE                                                                                                                                                                                          
+-----------------------                                                                                                                                                                                 
+RULE_TODAY                                                                                                                                                                                              
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2026-12-08 TUE                                                                                                                                                                                          
+WEEKDAY (TUESDAY)                                                                                                                                                                                       
+                                                                                                                                                                                                        
+
+======================================================================
+AUDIT LOG: every attempt above, allowed or denied, with the user name
+======================================================================
+old   4: WHERE  audit_id > &start_id
+new   4: WHERE  audit_id >         11
+
+  AUDIT_ID PERFORMED_BY   TABLE_NAME     OPERATION  OUTCOME    RECORD_ID                PERFORMED_AT                                                                                                    
+---------- -------------- -------------- ---------- ---------- ------------------------ -------------------                                                                                             
+MESSAGE                                                                                                                                                                                                 
+--------------------------------------------------------------------------------------------------------------                                                                                          
+        12 BRIAN_CLERK    DONORS         INSERT     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: INSERT on DONORS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data                                                                                            
+only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                     
+                                                                                                                                                                                                        
+        13 BRIAN_CLERK    DONORS         UPDATE     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: UPDATE on DONORS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change data                                                                                            
+only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                     
+                                                                                                                                                                                                        
+        14 BRIAN_CLERK    EXPIRY_ALERTS  DELETE     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: DELETE on EXPIRY_ALERTS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change                                                                                          
+data only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                
+                                                                                                                                                                                                        
+        15 BRIAN_CLERK    BLOOD_UNITS    UPDATE     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: UPDATE on BLOOD_UNITS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change                                                                                            
+data only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                
+                                                                                                                                                                                                        
+        16 BRIAN_CLERK    DONORS         INSERT     ALLOWED                             2026-12-08 14:55:29                                                                                             
+Allowed on 2026-12-12 SAT (weekend, not a holiday) [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                 
+                                                                                                                                                                                                        
+        17 BRIAN_CLERK    DONOR_RECALLS  UPDATE     ALLOWED                             2026-12-08 14:55:29                                                                                             
+Allowed on 2026-12-12 SAT (weekend, not a holiday) [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                 
+                                                                                                                                                                                                        
+        18 BRIAN_CLERK    BLOOD_UNITS    UPDATE     ALLOWED    1,2,3                    2026-12-08 14:55:29                                                                                             
+3 row(s) changed on 2026-12-12 SAT [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                                 
+                                                                                                                                                                                                        
+        19 BRIAN_CLERK    BLOOD_UNITS    UPDATE     DENIED     1                        2026-12-08 14:55:29                                                                                             
+Issue blocked: unit 1 expired on 2007-03-09 [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                        
+                                                                                                                                                                                                        
+        20 BRIAN_CLERK    DONORS         INSERT     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: INSERT on DONORS is not allowed on 2026-12-26, a PUBLIC HOLIDAY (Boxing Day). Employees may                                                                                              
+change data only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa                                                                                                
+Bryan]                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+        21 BRIAN_CLERK    DONOR_RECALLS  UPDATE     DENIED                              2026-12-08 14:55:29                                                                                             
+ACCESS DENIED: UPDATE on DONOR_RECALLS is not allowed on 2026-12-08, a WEEKDAY (TUESDAY). Employees may change                                                                                          
+data only on weekends that are not public holidays. [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                
+                                                                                                                                                                                                        
+        22 BRIAN_ADMIN    DONORS         UPDATE     ALLOWED                             2026-12-08 14:55:29                                                                                             
+Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                
+                                                                                                                                                                                                        
+
+11 rows selected.
+

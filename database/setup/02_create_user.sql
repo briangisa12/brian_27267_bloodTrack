@@ -13,6 +13,7 @@
 -- Password = first name: lab-only convention, never on a real system.
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SPOOL screenshots/02_create_user_output.txt
 
@@ -27,7 +28,7 @@ WHERE  grantee = 'BRIAN_ADMIN'
 ORDER  BY granted_role;
 
 -- Connect as the admin user to the PDB and confirm the connection
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 
 SELECT SYS_CONTEXT('USERENV', 'SESSION_USER') AS connected_user,
        SYS_CONTEXT('USERENV', 'CON_NAME')     AS container,

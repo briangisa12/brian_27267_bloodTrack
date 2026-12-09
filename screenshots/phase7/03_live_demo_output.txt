@@ -1,0 +1,122 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------                                       
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 16:13:53 TUE                                                
+                                                                                                                                                                                                        
+
+===== 1. The job exists and is scheduled every night
+
+JOB_NAME                                                                                                                         ENABL STATE                NEXT_RUN                                    
+-------------------------------------------------------------------------------------------------------------------------------- ----- -------------------- ----------------                            
+BLOODTRACK_NIGHTLY_JOB                                                                                                           TRUE  SCHEDULED            2026-12-09 00:00                            
+
+===== 2. Record a donation made 3 days ago (donor 2, Hsin-Chu centre)
+
+DEMO_DONOR                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         3                                                                                                                                                                                              
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+NEW_DONATION                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+        4147                                                                                                                                                                                            
+
+
+   UNIT_ID COMPO EXPIRY_DA  DAYS_LEFT STATUS                                                                                                                                                            
+---------- ----- --------- ---------- ----------                                                                                                                                                        
+       972 PLT   10-DEC-26          2 AVAILABLE                                                                                                                                                         
+       973 RBC   16-JAN-27         39 AVAILABLE                                                                                                                                                         
+       971 FFP   05-DEC-27        362 AVAILABLE                                                                                                                                                         
+
+===== 3. Business rule: the same donor cannot give blood again today (expect ORA-20120)
+BEGIN pr_record_donation(         3, 1, TRUNC(SYSDATE), :new_donation); END;
+
+*
+ERROR at line 1:
+ORA-20120: DONOR NOT ELIGIBLE: donor 3 last gave blood on 2026-12-05; 56 days must pass (next possible date 2027-01-30). 
+ORA-06512: at "BRIAN_ADMIN.PR_RECORD_DONATION", line 11 
+ORA-06512: at line 1 
+
+
+===== 4. Run the nightly job NOW (exactly what the scheduler does at 00:00)
+
+PL/SQL procedure successfully completed.
+
+===== 5. What the job did: the manager summary
+
+    RUN_ID RUN_STARTED      STATUS     UNITS_EXPIRED ALERTS_CREATED DONORS_RECALLED UNITS_IN_STOCK OPEN_ALERTS DENIED_ATTEMPTS_24H                                                                      
+---------- ---------------- ---------- ------------- -------------- --------------- -------------- ----------- -------------------                                                                      
+MESSAGE                                                                                                                                                                                                 
+------------------------------------------------------------------------------------------                                                                                                              
+         2 2026-12-08 16:13 SUCCESS                0              2              20              6          30                  28                                                                      
+0 unit(s) marked EXPIRED, 2 expiry alert(s), 20 donor(s) on "Nightly recall 2026-12-08"                                                                                                                 
+                                                                                                                                                                                                        
+         1 2026-12-08 16:12 SUCCESS              941              0              20              6          30                  28                                                                      
+941 unit(s) marked EXPIRED, 0 expiry alert(s), 20 donor(s) on "Nightly recall 2026-12-08"                                                                                                               
+                                                                                                                                                                                                        
+
+===== 6. The expiry alert it raised for the new platelet unit
+
+  ALERT_ID    UNIT_ID COMPO EXPIRY_DA STATUS                                                                                                                                                            
+---------- ---------- ----- --------- ----------                                                                                                                                                        
+      4471        972 PLT   10-DEC-26 OPEN                                                                                                                                                              
+
+===== 7. Tonight's donor recall list (top 10 of the campaign it created)
+
+ RECALL_ID   DONOR_ID RETURN_SCORE OUTCOME      CAMPAIGN_NAME                                                                                                                                           
+---------- ---------- ------------ ------------ ----------------------------------------------------------------------------------------------------                                                    
+       769          1          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       770         10          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       771        501          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       772        506          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       773        503          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       774        518          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       775        505          100 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       776        502           94 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       777        507           92 PENDING      Nightly recall 2026-12-08                                                                                                                               
+       778        509           92 PENDING      Nightly recall 2026-12-08                                                                                                                               
+
+10 rows selected.
+
+===== 8. Scheduler history and the audit rows the job left
+
+    LOG_ID STATUS                         STARTED             RUN_DURATION                                                                                                                              
+---------- ------------------------------ ------------------- ---------------------------------------------------------------------------                                                               
+      6100 SUCCEEDED                      2026-12-08 16:13:53 +000 00:00:00                                                                                                                             
+      6096 SUCCEEDED                      2026-12-08 16:12:48 +000 00:00:00                                                                                                                             
+
+
+PERFORMED_BY                                                                                                                     TABLE_NAME                     OPERATION  OUTCOME                      
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ---------- ----------                   
+MESSAGE                                                                                                                                                                                                 
+------------------------------------------------------------------------------------------                                                                                                              
+BRIAN_ADMIN                                                                                                                      DONOR_RECALLS                  INSERT     ALLOWED                      
+Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK,                                                                                                                    
+os_user=Gisa Bryan]                                                                                                                                                                                     
+                                                                                                                                                                                                        
+BRIAN_ADMIN                                                                                                                      EXPIRY_ALERTS                  INSERT     ALLOWED                      
+Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK,                                                                                                                    
+os_user=Gisa Bryan]                                                                                                                                                                                     
+                                                                                                                                                                                                        
+BRIAN_ADMIN                                                                                                                      BLOOD_UNITS                    UPDATE     ALLOWED                      
+0 row(s) changed on 2026-12-08 TUE by the schema owner (not restricted)                                                                                                                                 
+[host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                                                                    
+                                                                                                                                                                                                        
+BRIAN_ADMIN                                                                                                                      BLOOD_UNITS                    INSERT     ALLOWED                      
+3 row(s) changed on 2026-12-08 TUE by the schema owner (not restricted)                                                                                                                                 
+[host=WORKGROUP\DESKTOP-T736AKK, os_user=Gisa Bryan]                                                                                                                                                    
+                                                                                                                                                                                                        
+BRIAN_ADMIN                                                                                                                      DONATIONS                      INSERT     ALLOWED                      
+Schema owner (system/maintenance) is not restricted [host=WORKGROUP\DESKTOP-T736AKK,                                                                                                                    
+os_user=Gisa Bryan]                                                                                                                                                                                     
+                                                                                                                                                                                                        
+

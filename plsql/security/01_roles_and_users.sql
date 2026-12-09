@@ -20,6 +20,7 @@
 -- Passwords follow the lab convention; never use them on a real system.
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SPOOL screenshots/phase6/05_roles_and_users_output.txt
 SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER AS run_by,
@@ -67,9 +68,9 @@ GRANT SELECT ON vw_recall_report     TO bloodtrack_auditor;
 GRANT SELECT ON vw_upcoming_holidays TO bloodtrack_auditor;
 GRANT SELECT ON audit_log            TO bloodtrack_auditor;
 
-CREATE USER brian_clerk IDENTIFIED BY clerk
+CREATE USER brian_clerk IDENTIFIED BY "&&clerk_pwd"
   DEFAULT TABLESPACE bloodtrack_data TEMPORARY TABLESPACE bloodtrack_temp QUOTA 0 ON bloodtrack_data;
-CREATE USER brian_auditor IDENTIFIED BY auditor
+CREATE USER brian_auditor IDENTIFIED BY "&&auditor_pwd"
   DEFAULT TABLESPACE bloodtrack_data TEMPORARY TABLESPACE bloodtrack_temp QUOTA 0 ON bloodtrack_data;
 GRANT CREATE SESSION, bloodtrack_employee TO brian_clerk;
 GRANT CREATE SESSION, bloodtrack_auditor  TO brian_auditor;

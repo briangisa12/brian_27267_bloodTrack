@@ -13,6 +13,7 @@
 -- the end. Test changes are rolled back; audit rows stay (autonomous commit).
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SET PAGESIZE 100
 COLUMN message FORMAT A110 WORD_WRAPPED
@@ -30,7 +31,7 @@ PROMPT ======================================================================
 PROMPT TEST 1  Weekday (Tuesday 2026-12-08): INSERT, UPDATE and DELETE are DENIED
 PROMPT ======================================================================
 EXEC pr_set_test_date(DATE '2026-12-08');
-CONNECT brian_clerk/clerk@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_clerk/&&clerk_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 ALTER SESSION SET CURRENT_SCHEMA = brian_admin;
 SELECT USER AS session_user, fn_restricted_day AS rule_today FROM dual;
 INSERT INTO donors (status) VALUES ('ACTIVE');
@@ -42,9 +43,9 @@ ROLLBACK;
 PROMPT ======================================================================
 PROMPT TEST 2  Weekend (Saturday 2026-12-12): INSERT is ALLOWED
 PROMPT ======================================================================
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 EXEC pr_set_test_date(DATE '2026-12-12');
-CONNECT brian_clerk/clerk@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_clerk/&&clerk_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 ALTER SESSION SET CURRENT_SCHEMA = brian_admin;
 SELECT USER AS session_user, NVL(fn_restricted_day, 'ALLOWED') AS rule_today FROM dual;
 INSERT INTO donors (status) VALUES ('ACTIVE');
@@ -67,10 +68,10 @@ ROLLBACK;
 PROMPT ======================================================================
 PROMPT TEST 4  Public holiday on a weekend (Saturday 2026-12-26, Boxing Day): INSERT is DENIED
 PROMPT ======================================================================
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 EXEC pr_set_test_date(DATE '2026-12-26');
 SELECT * FROM vw_upcoming_holidays;
-CONNECT brian_clerk/clerk@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_clerk/&&clerk_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 ALTER SESSION SET CURRENT_SCHEMA = brian_admin;
 SELECT USER AS session_user, fn_restricted_day AS rule_today FROM dual;
 INSERT INTO donors (status) VALUES ('ACTIVE');
@@ -79,16 +80,16 @@ ROLLBACK;
 PROMPT ======================================================================
 PROMPT TEST 5  The rule also applies through Phase V procedures (weekday)
 PROMPT ======================================================================
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 EXEC pr_set_test_date(DATE '2026-12-08');
-CONNECT brian_clerk/clerk@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_clerk/&&clerk_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 EXEC brian_admin.pr_update_recall_outcome(1, 'DECLINED');
 ROLLBACK;
 
 PROMPT ======================================================================
 PROMPT TEST 6  Schema owner (system jobs, maintenance) on a weekday: allowed and logged
 PROMPT ======================================================================
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 UPDATE donors SET deferral_reason = deferral_reason WHERE donor_id = 1;
 ROLLBACK;
 

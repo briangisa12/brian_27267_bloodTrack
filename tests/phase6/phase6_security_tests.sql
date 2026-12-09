@@ -8,6 +8,7 @@
 -- =====================================================================
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SET PAGESIZE 100
 SET SERVEROUTPUT ON
@@ -18,7 +19,7 @@ SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER AS run_by,
 PROMPT ======================================================================
 PROMPT TEST 7  A user without the required privileges is blocked
 PROMPT ======================================================================
-CONNECT brian_auditor/auditor@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_auditor/&&auditor_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 SELECT USER AS session_user, SYS_CONTEXT('USERENV','CON_NAME') AS pdb FROM dual;
 PROMPT Auditor can read the reports:
 SELECT component_code, status, units FROM brian_admin.vw_stock_summary ORDER BY 1, 2;
@@ -27,7 +28,7 @@ INSERT INTO brian_admin.donors (status) VALUES ('ACTIVE');
 UPDATE brian_admin.vw_recall_report SET outcome = 'DECLINED' WHERE donor_id = 1;
 DELETE FROM brian_admin.audit_log;
 
-CONNECT brian_clerk/clerk@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_clerk/&&clerk_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 SELECT USER AS session_user FROM dual;
 PROMPT Employee tries to erase the audit trail, add a holiday, or move the test clock (expect errors):
 DELETE FROM brian_admin.audit_log;
@@ -37,7 +38,7 @@ EXEC brian_admin.pr_set_test_date(DATE '2026-12-12');
 PROMPT ======================================================================
 PROMPT TEST 8  SQL injection
 PROMPT ======================================================================
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 PROMPT 8a. What an UNSAFE version (string concatenation) would run - built for the demo only, then dropped:
 CREATE OR REPLACE FUNCTION fn_search_audit_unsafe (p_user IN VARCHAR2) RETURN NUMBER IS
   v_count NUMBER;
@@ -54,7 +55,7 @@ PROMPT ^ The injected input turned the filter into OR 1=1 and returned EVERY aud
 DROP FUNCTION fn_search_audit_unsafe;
 
 PROMPT 8b. The real function fn_search_audit (bind variables + DBMS_ASSERT), run by the auditor:
-CONNECT brian_auditor/auditor@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_auditor/&&auditor_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 VARIABLE rc REFCURSOR
 PROMPT Normal search for BRIAN_CLERK, denied attempts only:
 EXEC :rc := brian_admin.fn_search_audit('BRIAN_CLERK', 'DENIED', 'PERFORMED_AT');

@@ -12,6 +12,7 @@
 -- wed_27267_brian_bloodtrack_db = 29 characters.
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SPOOL screenshots/01_create_pdb_output.txt
 
@@ -21,7 +22,7 @@ SELECT TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS') AS run_at FROM dual;
 -- so the project admin user brian_admin is created here (password = first
 -- name, lab-only convention). 02_create_user.sql gives it the DBA role.
 CREATE PLUGGABLE DATABASE wed_27267_brian_bloodtrack_db
-  ADMIN USER brian_admin IDENTIFIED BY brian
+  ADMIN USER brian_admin IDENTIFIED BY "&&admin_pwd"
   FILE_NAME_CONVERT = ('C:\APP\ORACLE\ORADATA\FREE\PDBSEED\',
                        'C:\APP\ORACLE\ORADATA\FREE\WED_27267_BRIAN_BLOODTRACK_DB\');
 

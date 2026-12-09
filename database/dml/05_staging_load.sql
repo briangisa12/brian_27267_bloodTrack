@@ -10,6 +10,7 @@
 -- All staging columns are VARCHAR2 so no row can be rejected by type.
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SPOOL screenshots/phase4/05_staging_load_output.txt
 SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER AS run_by,
@@ -31,7 +32,7 @@ CREATE TABLE stg_transfusion (
   donated_mar_txt VARCHAR2(20)
 ) TABLESPACE bloodtrack_data;
 
-HOST sqlldr userid=brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db control=database/dml/transfusion.ctl log=screenshots/phase4/05_sqlldr.log bad=screenshots/phase4/05_sqlldr.bad silent=header,feedback
+HOST sqlldr userid=brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db control=database/dml/transfusion.ctl log=screenshots/phase4/05_sqlldr.log bad=screenshots/phase4/05_sqlldr.bad silent=header,feedback
 
 -- Rows loaded (expected 748) and a look at the raw text, spaces kept
 SELECT COUNT(*) AS staged_rows FROM stg_transfusion;

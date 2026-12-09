@@ -197,7 +197,7 @@ All 12 tables are in 3NF:
 | fk_donor_recalls_recall_campaigns | DONOR_RECALLS | RECALL_CAMPAIGNS | ON DELETE CASCADE | Cancelling a campaign removes its call list |
 | fk_recall_campaigns_component_types | RECALL_CAMPAIGNS | COMPONENT_TYPES | ON DELETE SET NULL | The campaign stays on record if its target component is retired |
 
-All three rules are demonstrated in [09_cascade_tests.sql](../../database/tests/09_cascade_tests.sql).
+All three rules are demonstrated in [09_cascade_tests.sql](../../tests/phase4/09_cascade_tests.sql).
 
 ### Key updates without ON UPDATE CASCADE
 

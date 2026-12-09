@@ -1,3 +1,10 @@
+-- =====================================================================
+-- Name      : Brian Ganza GISAGARA
+-- Student ID: 27267
+-- Group     : Wednesday Group C (wed)
+-- Project   : Blood Donor Recall and Unit Expiry Tracker (bloodtrack)
+-- Script    : plsql/packages/02_pkg_blood_unit_management_body.sql
+-- =====================================================================
 
 /*
     

@@ -5,7 +5,7 @@
 -- Project  : Blood Donor Recall and Unit Expiry Tracker (bloodtrack)
 -- Script   : 05_verify.sql - prove every Phase III setting
 -- Run as   : brian_admin in the PDB, from the repository root folder
---            sqlplus brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db @database/setup/05_verify.sql
+--            sqlplus brian_admin/<your_password>@//localhost:1521/wed_27267_brian_bloodtrack_db @database/setup/05_verify.sql
 -- =====================================================================
 
 SET ECHO ON

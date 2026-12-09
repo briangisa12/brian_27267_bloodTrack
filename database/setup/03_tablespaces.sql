@@ -5,7 +5,7 @@
 -- Project  : Blood Donor Recall and Unit Expiry Tracker (bloodtrack)
 -- Script   : 03_tablespaces.sql - data, index and temporary tablespaces
 -- Run as   : brian_admin in the PDB, from the repository root folder
---            sqlplus brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db @database/setup/03_tablespaces.sql
+--            sqlplus brian_admin/<your_password>@//localhost:1521/wed_27267_brian_bloodtrack_db @database/setup/03_tablespaces.sql
 -- =====================================================================
 
 SET ECHO ON

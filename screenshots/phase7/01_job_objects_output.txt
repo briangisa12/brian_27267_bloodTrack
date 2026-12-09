@@ -1,0 +1,43 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_BY                                                                                                                           RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- -------------------                                                    
+WED_27267_BRIAN_BLOODTRACK_DB                                                                                                                                                                           
+BRIAN_ADMIN                                                                                                                      2026-12-08 16:12:47                                                    
+                                                                                                                                                                                                        
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+View created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                         
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                        
+PR_NIGHTLY_RUN                                                                                                                   PROCEDURE               VALID                                          
+PR_RECORD_DONATION                                                                                                               PROCEDURE               VALID                                          
+JOB_RUN_LOG                                                                                                                      TABLE                   VALID                                          
+VW_MANAGER_SUMMARY                                                                                                               VIEW                    VALID                                          
+

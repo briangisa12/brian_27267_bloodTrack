@@ -16,6 +16,7 @@
 -- cost is part of the comparison. TKPROF output goes to trace/.
 
 SET ECHO ON
+SET VERIFY OFF
 SET LINESIZE 200
 SET SERVEROUTPUT ON
 SPOOL screenshots/phase6/09_trace_output.txt
@@ -24,7 +25,7 @@ SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb, USER AS run_by,
 COLUMN trc NEW_VALUE trc FORMAT A90
 
 PROMPT ===== T1: row-by-row, 50 procedure calls
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 ALTER SESSION SET tracefile_identifier = 'T1_ROW_BY_ROW';
 ALTER SESSION SET timed_statistics = TRUE;
 ALTER SESSION SET sql_trace = TRUE;
@@ -40,7 +41,7 @@ SELECT value AS trc FROM v$diag_info WHERE name = 'Default Trace File';
 HOST tkprof &trc trace/t1_row_by_row_tkprof.txt sys=no sort=exeela,fchela
 
 PROMPT ===== T2: set-based, one UPDATE for the same 50 rows
-CONNECT brian_admin/brian@//localhost:1521/wed_27267_brian_bloodtrack_db
+CONNECT brian_admin/&&admin_pwd@//localhost:1521/wed_27267_brian_bloodtrack_db
 ALTER SESSION SET tracefile_identifier = 'T2_SET_BASED';
 ALTER SESSION SET timed_statistics = TRUE;
 ALTER SESSION SET sql_trace = TRUE;

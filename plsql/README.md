@@ -215,7 +215,7 @@ The following evidence is maintained in the project:
 - Explicit cursor and BULK COLLECT execution screenshot.
 - Transaction management screenshot.
 - Five analytical SQL query scripts and their results.
-- Test documentation in `plsql/tests/README.md`.
+- Test documentation in `tests/phase5/README.md`.
 
 The tests verify expected behavior and confirm that temporary database changes can be rolled back where appropriate.
 

@@ -151,7 +151,7 @@ ORDER BY name, sequence;
 
 All implemented Phase V objects should have a `VALID` status, and the compilation error query should return no errors for those objects.
 
-Screenshots of successful compilation and test execution are saved in the `plsql/screenshots/` folder.
+Screenshots of successful compilation and test execution are saved in the `screenshots/phase5/` folder.
 
 ---
 

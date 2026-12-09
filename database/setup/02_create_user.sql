@@ -15,7 +15,7 @@
 SET ECHO ON
 SET VERIFY OFF
 SET LINESIZE 200
-SPOOL screenshots/02_create_user_output.txt
+SPOOL screenshots/phase3/02_create_user_output.txt
 
 ALTER SESSION SET CONTAINER = wed_27267_brian_bloodtrack_db;
 

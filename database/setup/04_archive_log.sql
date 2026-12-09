@@ -16,7 +16,7 @@
 
 SET ECHO ON
 SET LINESIZE 200
-SPOOL screenshots/04_archive_log_output.txt
+SPOOL screenshots/phase3/04_archive_log_output.txt
 
 -- ---------- Part A: show the current archive log mode ----------
 SELECT TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS') AS run_at FROM dual;

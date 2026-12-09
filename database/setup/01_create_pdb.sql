@@ -14,7 +14,7 @@
 SET ECHO ON
 SET VERIFY OFF
 SET LINESIZE 200
-SPOOL screenshots/01_create_pdb_output.txt
+SPOOL screenshots/phase3/01_create_pdb_output.txt
 
 SELECT TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS') AS run_at FROM dual;
 

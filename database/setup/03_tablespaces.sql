@@ -10,7 +10,7 @@
 
 SET ECHO ON
 SET LINESIZE 200
-SPOOL screenshots/03_tablespaces_output.txt
+SPOOL screenshots/phase3/03_tablespaces_output.txt
 
 SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS container,
        TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS') AS run_at

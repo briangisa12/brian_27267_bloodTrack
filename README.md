@@ -142,23 +142,26 @@ It runs inside the database as the owner, so no password is stored. Every change
 ## 9. Repository structure
 
 ```
-README.md
-data/raw/                       raw UCI files (unchanged)  ·  data/dataset_card.md
-docs/research/research_log.md   6 sources
-docs/proposal/                  Phase 0 proposal (.docx)
-docs/business_process/          Phase I diagram and explanation (PDF)
-docs/design/                    normalization.md, erd.png (+ erd.mmd), data_dictionary.md
-docs/pipeline/data_pipeline.png
-docs/presentation/              Phase 0 slides and the final presentation (.pptx)
-docs/phase6_report.pdf
-database/setup/                 01_create_pdb.sql … 05_verify.sql
-database/ddl/  database/dml/    Phase IV tables, constraints, indexes, views; staging, cleaning, load
-plsql/procedures/ functions/ packages/ cursors/ analytics/ triggers/ security/
-queries/                        test queries, execution plan, audit log queries
-tests/phase4/ phase5/ phase6/   test scripts
-trace/                          trace script and TKPROF output
-innovation/                     README.md, scripts, screenshots/
-screenshots/                    evidence for each phase (PDB name on every item)
+brian_27267_bloodTrack/
+├── README.md
+├── data/ raw/ · dataset_card.md
+├── docs/
+│   ├── research/ research_log.md
+│   ├── proposal/ Brian_27267_Proposal.docx
+│   ├── business_process/ business_process_diagram.pdf · business_process_explanation.pdf
+│   ├── design/ normalization.md · erd.png · data_dictionary.md (+ erd.mmd)
+│   ├── pipeline/ data_pipeline.png
+│   ├── presentation/ wed_27267_brian_bloodtrack_presentation.pptx (+ Phase 0 slides)
+│   └── phase6_report.pdf
+├── database/setup/ 01_create_pdb.sql … 05_verify.sql
+│   (Phase IV build: database/ddl/ 01–04 · database/dml/ 05–07)
+├── plsql/ procedures/ · functions/ · packages/ · analytics/ · triggers/
+│   (also cursors/ and security/)
+├── queries/ audit log queries (phase6_audit_queries.sql) · test_queries.sql · execution_plan.sql
+├── tests/ test scripts and results (README.md maps each test to its result) · phase4/ · phase5/ · phase6/
+├── trace/ TKPROF output (t1_row_by_row, t2_set_based) · trace_transactions.sql
+├── innovation/ README.md · source files (01–03 .sql) · screenshots/
+└── screenshots/ evidence showing the PDB name · phase3/ · phase4/ · phase5/ · phase6/ · phase7/
 ```
 
 ## 10. References

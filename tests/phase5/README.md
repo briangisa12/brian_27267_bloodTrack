@@ -239,50 +239,47 @@ Recall ID 52 was used as the test record.
 
 ## 8. Screenshots and Supporting Test Files
 
-Screenshots are stored in the `plsql/screenshots/` directory.
+Screenshots are stored in [screenshots/phase5/](../../screenshots/phase5/).
 
 ### Function test screenshots
 
-- `01_database_connection.png`
-- `02_function1_compilation.png`
-- `03_function1_valid_test.png`
-- `04_function1_invalid_test.png`
-- `05_function2_compilation.png`
-- `06_function2_valid_test.png`
-- `07_function2_invalid_test.png`
-- `08_function3_compilation.png`
-- `09_function3_valid_test.png`
-- `10_function3_null_test.png`
-- `11_function3_invalid_id_test.png`
-- `12_function4_compilation.png`
-- `13_function4_donated_test.png`
-- `14_function4_not_donated_test.png`
-- `15_function4_null_test.png`
+- [`01_function1_compilation.png`](../../screenshots/phase5/01_function1_compilation.png)
+- [`02_function1_test.png`](../../screenshots/phase5/02_function1_test.png)
+- [`03_function2_compilation.png`](../../screenshots/phase5/03_function2_compilation.png)
+- [`04_function2_valid_test.png`](../../screenshots/phase5/04_function2_valid_test.png)
+- [`05_function2_invalid_test.png`](../../screenshots/phase5/05_function2_invalid_test.png)
+- [`06_function3_compilation.png`](../../screenshots/phase5/06_function3_compilation.png)
+- [`07_function3_valid_test.png`](../../screenshots/phase5/07_function3_valid_test.png)
+- [`08_function3_null_test.png`](../../screenshots/phase5/08_function3_null_test.png)
+- [`09_function3_invalid_id_test.png`](../../screenshots/phase5/09_function3_invalid_id_test.png)
+- [`10_function4_compilation.png`](../../screenshots/phase5/10_function4_compilation.png)
+- [`11_function4_donated_test.png`](../../screenshots/phase5/11_function4_donated_test.png)
+- [`12_function4_not_donated_test.png`](../../screenshots/phase5/12_function4_not_donated_test.png)
+- [`13_function4_null_test.png`](../../screenshots/phase5/13_function4_null_test.png)
+- [`14_function4_invalid_id_test.png`](../../screenshots/phase5/14_function4_invalid_id_test.png)
 
 ### Procedure test screenshots
 
-- `15_procedure1_compilation.png`
-- `16_procedure1_successful_test.png`
-- `17_procedure1_invalid_input_test.png`
-- `18_procedure2_successful_test.png`
-- `19_procedure2_issued_units_test.png`
-- `20_procedure2_final_verification.png`
-- `21_procedure3_valid_update_test.png`
+- [`15_procedure1_compilation.png`](../../screenshots/phase5/15_procedure1_compilation.png)
+- [`16_procedure1_successful_test.png`](../../screenshots/phase5/16_procedure1_successful_test.png)
+- [`17_procedure1_invalid_input_test.png`](../../screenshots/phase5/17_procedure1_invalid_input_test.png)
+- [`18_procedure2_successful_test.png`](../../screenshots/phase5/18_procedure2_successful_test.png)
+- [`19_procedure2_issued_units_test.png`](../../screenshots/phase5/19_procedure2_issued_units_test.png)
+- [`20_procedure2_final_verification.png`](../../screenshots/phase5/20_procedure2_final_verification.png)
+- [`21_procedure3_valid_update_test.png`](../../screenshots/phase5/21_procedure3_valid_update_test.png)
 
 ### Cursor and transaction screenshots
 
-- `22_explicit_cursor_bulk_collect_test.png`
-- `28_transaction_management_test.png`
+- [`22_explicit_cursor_bulk_collect_test.png`](../../screenshots/phase5/22_explicit_cursor_bulk_collect_test.png)
+- [`28_transaction_management_test.png`](../../screenshots/phase5/28_transaction_management_test.png)
 
-### Analytical query screenshot filenames
+### Analytical query screenshots
 
-The following filenames were designated for the analytical query evidence:
-
-- `23_analytics_query1_donor_ranking.png`
-- `24_analytics_query2_site_ranking.png`
-- `25_analytics_query3_monthly_cumulative.png`
-- `26_analytics_query4_monthly_comparison.png`
-- `27_analytics_query5_component_expiry_ranking.png`
+- [`23_analytics_query1_donor_ranking.png`](../../screenshots/phase5/23_analytics_query1_donor_ranking.png)
+- [`24_analytics_query2_site_ranking.png`](../../screenshots/phase5/24_analytics_query2_site_ranking.png)
+- [`25_analytics_query3_monthly_cumulative.png`](../../screenshots/phase5/25_analytics_query3_monthly_cumulative.png)
+- [`26_analytics_query4_monthly_comparison.png`](../../screenshots/phase5/26_analytics_query4_monthly_comparison.png)
+- [`27_analytics_query5_component_expiry_ranking.png`](../../screenshots/phase5/27_analytics_query5_component_expiry_ranking.png)
 
 ### Supporting test scripts
 

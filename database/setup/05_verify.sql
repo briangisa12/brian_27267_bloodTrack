@@ -14,7 +14,7 @@ SET PAGESIZE 100
 COLUMN tablespace_name FORMAT A18
 COLUMN file_name       FORMAT A75
 COLUMN pdb_name        FORMAT A32
-SPOOL screenshots/05_verify_output.txt
+SPOOL screenshots/phase3/05_verify_output.txt
 
 -- Who, where and when
 SELECT SYS_CONTEXT('USERENV', 'SESSION_USER') AS connected_user,
